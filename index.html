@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="bmstable" content="header.json">
+  <meta name="theme-color" content="#101015">
+  <meta name="description" content="AI発狂研究所 · Λ 7K BMS 差分難易度表 / 7K BMS chart downloads and difficulty table.">
+  <title>AI発狂研究所 · Λ 7K BMS</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="charts.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9.5 14.5 5-5M8 9l-2 2-1.6 1.6a5 5 0 0 0 7 7L15 16m1-1 3.6-3.6a5 5 0 0 0-7-7L9 8"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M14 4h6v6m-9 3 9-9m-10 1H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 1 1 1h14q1 0 1-1v-4"/></symbol>
+    <symbol id="pack" viewBox="0 0 24 24"><path d="M3 4h18v5H3zM5 9v11h14V9m-7 2v6m-3-3 3 3 3-3"/></symbol>
+    <symbol id="lang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="guide" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2.4"/><circle cx="16" cy="17" r="2.4"/></symbol>
+    <symbol id="sort" viewBox="0 0 24 24"><path d="M7 4v16m-4-4 4 4 4-4m6 4V4m-4 4 4-4 4 4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 4q0-1-2-1H5q-2 0-2 2v9q0 2 1 2"/></symbol>
+  </svg>
+  <header><div class="wrap top">
+    <a class="wordmark" href="./"><img src="mark.svg" width="34" height="34" alt="">AI BMS LAB</a>
+    <nav>
+      <button id="instructions"><svg><use href="#guide"/></svg><span data-i="help">使用指南</span></button>
+      <label class="select language"><svg><use href="#lang"/></svg><span id="language">简体中文</span><svg class="arrow"><use href="#chevron"/></svg>
+        <select id="langs" aria-label="Language"><option value="zh-CN">简体中文</option><option value="ja">日本語</option><option value="en">English</option></select>
+      </label>
+    </nav>
+  </div></header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="kicker"><i></i>7KEY BMS <span>/</span> SABUN COLLECTION</div>
+          <h1 lang="ja"><em>AI</em>発狂研究所</h1>
+          <p id="subtitle"></p>
+          <div class="actions">
+            <button class="button primary" id="copyTable"><svg><use href="#link"/></svg><span data-i="copyTable">复制难易度表链接</span></button>
+            <a class="button" href="AI-BMS-Lab-7K.zip" download><svg><use href="#pack"/></svg><span data-i="bundle">下载全部</span><small>ZIP</small></a>
+          </div>
+        </div>
+        <img class="controller" src="controller.svg" alt="" fetchpriority="high" width="740" height="360">
+      </div>
+    </section>
+    <section class="wrap list" aria-labelledby="heading">
+      <div class="toolbar">
+        <h2 id="heading"><span data-i="list">差分一览</span> <span id="count" aria-live="polite"></span></h2>
+        <div class="tools">
+          <label class="search"><svg><use href="#search"/></svg><input id="query" type="search" autocomplete="off" placeholder="搜索曲名、差分、作者"></label>
+          <label class="select filter"><svg><use href="#filter"/></svg><span id="filterText">全部键型</span><svg class="arrow"><use href="#chevron"/></svg><select id="patterns"></select></label>
+        </div>
+      </div>
+      <div class="grid headings" id="headings">
+        <button data-sort="level"><span data-i="level">等级</span><svg><use href="#sort"/></svg></button>
+        <button data-sort="song" data-i="name">曲目 / 差分</button>
+        <span data-i="type">键型</span>
+        <button data-sort="bpm">BPM</button>
+        <button data-sort="notes" data-i="notes">物量</button>
+        <span data-i="density">密度分布</span>
+        <span data-i="download">下载</span>
+      </div>
+      <div id="rows"></div>
+      <div hidden id="empty"><span data-i="empty">没有符合条件的差分</span><button data-i="reset" id="reset">清除筛选</button></div>
+      <noscript><a href="AI-BMS-Lab-7K.zip">Download all charts</a> · <a href="data.json">data.json</a></noscript>
+      <div class="footnote"><span id="note"></span><a href="data.json">data.json <svg><use href="#external"/></svg></a></div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>Λ &nbsp; AI BMS LAB</span><span id="date"></span></div></footer>
+  <dialog id="info" aria-labelledby="infoTitle">
+    <div class="dialog-top"><h2 id="infoTitle" data-i="help">使用指南</h2><button class="icon" id="closeInfo"><svg><use href="#close"/></svg></button></div>
+    <div id="steps"></div>
+    <div class="url"><input readonly id="address" aria-label="Table URL"><button class="icon" id="copyAgain"><svg><use href="#copy"/></svg></button></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
