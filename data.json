@@ -10,7 +10,6 @@
     "url_diff": "https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner-.bme",
     "name_diff": "[Bit Runner-]",
     "mode": "beat-7k",
-    "comment": "Speed / Stream",
     "note": 3496,
     "judge": 3,
     "total": 700.0
@@ -26,7 +25,6 @@
     "url_diff": "https://keiz2924.github.io/ai-bms-lab/downloads/Twilight_ZureTasogare.bme",
     "name_diff": "[ズレタソガレ]",
     "mode": "beat-7k",
-    "comment": "Zure / Chordjack / Scratch Mix",
     "note": 3756,
     "judge": 3,
     "total": 750.0
@@ -42,7 +40,6 @@
     "url_diff": "https://keiz2924.github.io/ai-bms-lab/downloads/kourou_HiNoAya.bme",
     "name_diff": "[緋の綾]",
     "mode": "beat-7k",
-    "comment": "Chordstream / Scratch Mix",
     "note": 3814,
     "judge": 3,
     "total": 750.0
@@ -58,7 +55,6 @@
     "url_diff": "https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner.bme",
     "name_diff": "[Bit Runner]",
     "mode": "beat-7k",
-    "comment": "Speed / Heavy Stream",
     "note": 4200,
     "judge": 3,
     "total": 840.0

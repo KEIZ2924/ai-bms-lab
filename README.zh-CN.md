@@ -6,7 +6,7 @@
 
 ## 安装差分
 
-1. 在网页上点开曲名，找到原曲作品页。请准备好对应的 BMS 原曲包，包括音源与图片。
+1. 点击表中的「原曲」链接，找到原曲作品页。请准备好对应的 BMS 原曲包，包括音源与图片。
 2. 下载单张差分，或解压合集 ZIP。压缩包里只有 `obj.AI発狂研究所` 的 4 个 `.bme` 文件。
 3. 将差分与对应的原谱放进同一文件夹，重新扫描曲库。两个 Bit Runner 版本共用一个原曲文件夹。
 
@@ -17,13 +17,13 @@
 | Λ11 | その斯くも美しき紅に · 天音 | [緋の綾](https://keiz2924.github.io/ai-bms-lab/downloads/kourou_HiNoAya.bme) |
 | Λ12 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner.bme) |
 
-Λ 等级按 V4.2 EASY 估计值四舍五入，网页还会单独显示 HARD 估计值。两项均为本表的参考评级。已发布的谱面保留原有 `#PLAYLEVEL` 及文件哈希。
+Λ 表示本表收录等级。点击曲名可查看原文件的 `#PLAYLEVEL`、`#DIFFICULTY`、`#RANK`、署名、文件名和 MD5。物量包含皿。下载文件与发布原件逐字节一致。
 
 ## 维护难易度表
 
 首页指向 [header.json](header.json)，表头再指向 [data.json](data.json)。每条记录的 `md5` 与 `sha256` 标识发布的差分，`org_md5` 标识对应原曲包中的参考原谱，`url_diff` 是差分直链。
 
-确认发布后，将原样保留的差分放在 `downloads/`，更新 [catalog.json](catalog.json) 和 [site.json](site.json)，再用 Python 3.11 或更高版本运行以下命令。构建脚本支持本合集的恒定 BPM、无长音 7K 谱面。收录其他格式前请先扩展解析器。
+确认发布后，将原样保留的差分放在 `downloads/`。在 [catalog.json](catalog.json) 中记录表等级、文件名、差分 MD5、参考原谱 MD5 和原曲链接，再更新 [site.json](site.json) 的日期。以下命令仅需 Python 3.11 或更高版本的标准库。构建脚本支持本合集的恒定 BPM、无长音 7K 谱面。收录其他格式前请先扩展解析器。
 
 ```sh
 python build.py
