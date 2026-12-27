@@ -22,7 +22,8 @@ window.TABLE = {
       "file": "RomanDenno_BitRunner-.bme",
       "md5": "ba3001d252b792d99c0e13ea842ed39b",
       "org_md5": "1c669ba8a0d553fd17fac76257b6e665",
-      "url": "https://bmssearch.net/bmses/enuN1m2TVpjUy2"
+      "url": "https://bmssearch.net/bmses/enuN1m2TVpjUy2",
+      "link": "downloads/RomanDenno_BitRunner-.bme"
     },
     {
       "title": "Twilight [ズレタソガレ]",
@@ -39,10 +40,11 @@ window.TABLE = {
       "rank": 3,
       "total": 750.0,
       "level": "10",
-      "file": "Twilight_ZureTasogare.bme",
+      "file": "Twilight[ZureTasogare].bme",
       "md5": "7626649c497fef1afe9bd9548f14dda1",
       "org_md5": "8dad13fa1f3975e0070673de0d6fd3d1",
-      "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=76&num=18"
+      "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=76&num=18",
+      "link": "downloads/Twilight%5BZureTasogare%5D.bme"
     },
     {
       "title": "その斯くも美しき紅に [緋の綾]",
@@ -62,7 +64,8 @@ window.TABLE = {
       "file": "kourou_HiNoAya.bme",
       "md5": "6f6aeea9b0cd1af65f55b62dc965e459",
       "org_md5": "c0d453d2b01c4149aab7d8a1f5232bf6",
-      "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=41&num=19"
+      "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=41&num=19",
+      "link": "downloads/kourou_HiNoAya.bme"
     },
     {
       "title": "□浪漫 電脳 進行形！□ [Bit Runner]",
@@ -82,7 +85,8 @@ window.TABLE = {
       "file": "RomanDenno_BitRunner.bme",
       "md5": "50cdeb1be42a42df569b74b8585afd9c",
       "org_md5": "1c669ba8a0d553fd17fac76257b6e665",
-      "url": "https://bmssearch.net/bmses/enuN1m2TVpjUy2"
+      "url": "https://bmssearch.net/bmses/enuN1m2TVpjUy2",
+      "link": "downloads/RomanDenno_BitRunner.bme"
     }
   ]
 };

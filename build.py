@@ -2,7 +2,7 @@
 from collections import Counter
 from fractions import Fraction
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import hashlib
 import io
@@ -64,7 +64,10 @@ def generate():
     with ZipFile(bundle, 'w') as pack:
         for item in sorted(source, key=lambda x:x['file']):
             fname = item['file']
-            assert re.fullmatch(r'[A-Za-z0-9_-]+\.bm[es]', fname)
+            assert Path(fname).name == fname and Path(fname).suffix.lower() in ('.bms', '.bme')
+            assert not re.search(r'[\x00-\x1f<>:"/\\|?*]', fname)
+            assert not (FILES/fname).is_symlink()
+            link = 'downloads/' + quote(fname, safe='')
             raw = (FILES/fname).read_bytes()
             assert hashlib.md5(raw).hexdigest() == item['md5']
             assert re.fullmatch('[a-f0-9]{32}',item['org_md5'])
@@ -75,12 +78,12 @@ def generate():
             assert re.fullmatch(r'0|[1-9]\d*', level)
             entry = dict(level=level, title=fields['title'], artist=fields['artist'],
                          md5=item['md5'], sha256=hashlib.sha256(raw).hexdigest(),
-                         org_md5=item['org_md5'], url=item['url'], url_diff=base+'downloads/'+fname,
+                         org_md5=item['org_md5'], url=item['url'], url_diff=base+link,
                          name_diff='['+fields['diff']+']', mode='beat-7k',
                          note=fields['notes'],
                          judge=fields['rank'], total=fields['total'])
             public.append(entry)
-            web.append(dict(**fields, **item))
+            web.append(dict(**fields, **item, link=link))
             record = ZipInfo(fname, (2026,1,1,0,0,0))
             record.compress_type = ZIP_DEFLATED
             record.create_system = 0

@@ -68,7 +68,7 @@ function makeRow(c) {
       <td class="val">${c.total}</td>
       <td class="grab">
         <a class="original" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="${t.original} · ${esc(c.song)}">${t.original} ↗</a>
-        <a class="get" href="downloads/${c.file}" download="${c.file}" aria-label="${t.chart} · ${label}" title="${c.file}">${t.chart} ↓</a>
+        <a class="get" href="${esc(c.link)}" download="${esc(c.file)}" aria-label="${t.chart} · ${label}" title="${esc(c.file)}">${t.chart} ↓</a>
       </td>
     </tr>
     <tr class="details" id="info-${c.md5}" ${open?"":"hidden"}>

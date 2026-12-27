@@ -13,13 +13,15 @@
 | 等级 | 曲名 · 作者 | 差分 |
 | --- | --- | --- |
 | Λ9 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner-](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner-.bme) |
-| Λ10 | Twilight · Alicia* | [ズレタソガレ](https://keiz2924.github.io/ai-bms-lab/downloads/Twilight_ZureTasogare.bme) |
+| Λ10 | Twilight · Alicia* | [ズレタソガレ](https://keiz2924.github.io/ai-bms-lab/downloads/Twilight%5BZureTasogare%5D.bme) |
 | Λ11 | その斯くも美しき紅に · 天音 | [緋の綾](https://keiz2924.github.io/ai-bms-lab/downloads/kourou_HiNoAya.bme) |
 | Λ12 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner.bme) |
 
 Λ 表示本表收录等级。点击曲名可查看原文件的 `#PLAYLEVEL`、`#DIFFICULTY`、`#RANK`、署名、文件名和 MD5。物量包含皿。下载文件与发布原件逐字节一致。
 
 ## 维护难易度表
+
+文件名以曲库中的定稿为准，保留大小写、空格和方括号。特殊字符只在网址中编码，单张下载和 ZIP 内的文件名都与曲库一致。
 
 首页指向 [header.json](header.json)，表头再指向 [data.json](data.json)。每条记录的 `md5` 与 `sha256` 标识发布的差分，`org_md5` 标识对应原曲包中的参考原谱，`url_diff` 是差分直链。
 
