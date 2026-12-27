@@ -1,4 +1,4 @@
-# KEIZのAI発狂bms研究所 · Λ 7K
+# KEIZのAI発狂BMS研究所 · Λ 7K
 
 [简体中文](README.zh-CN.md) · [Browse charts](https://keiz2924.github.io/ai-bms-lab/) · [Download all 11 charts](https://keiz2924.github.io/ai-bms-lab/AI-BMS-Lab-7K.zip)
 
@@ -28,7 +28,7 @@ For **キミを守る剣**, install the 7K chart in the original PMS song folder
 
 For **ユリアの歌**, use the compatible `julia_delayuta.bme` with the original EX song files. **クレオメ** and its original chart both reference `_BGA.wmv`. If the package has only `_BGA.mp4`, video playback depends on whether the player can match it by filename stem.
 
-The website and the UTF-8 table header use **KEIZのAI発狂bms研究所**. Controls are in English. Both the name and Λ round-trip through Shift_JIS and CP932. The site requests Japanese glyphs for the heading, song titles and credits. The **Artist** column shows both credits in full. Search for either name or the complete credit line. The table data preserves `artist` and `subartist` separately.
+The website and the UTF-8 table header use **KEIZのAI発狂BMS研究所**. Controls are in English. Both the name and Λ round-trip through Shift_JIS and CP932. The site requests Japanese glyphs for the heading, song titles and credits. The **Artist** column shows both credits in full. Search for either name or the complete credit line. The table data preserves `artist` and `subartist` separately.
 
 Λ indicates the table level. Notes include scratches. **翼** has a tempo range of 72–144 BPM and retains its original artist credit without an added chart author. The page opens at 150% scale. **Song** opens the source page and **Chart** downloads the chart. Paste an MD5 into the search box to find a chart.
 
