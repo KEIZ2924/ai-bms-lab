@@ -8,26 +8,57 @@ const credits = chart => [chart.artist, chart.subartist].filter(Boolean).join(" 
 const levels = [...new Set(table.charts.map(c => c.level))];
 let key = "level", direction = 1, selected = "", timer;
 
+const expanded = new Set();
+const icons = {
+  density: '<path d="M3 17v-5M7.5 17V7M12 17V3M16.5 17V9M21 17v-7" stroke-width="2.5"/>',
+  external: '<path d="M14 3h7v7M21 3 11 13M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>'
+};
+const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';
+
 function makeRow(c) {
   const label = esc(table.symbol + c.level + " " + c.title);
+  const title = `<span lang="ja" class="song-text">${esc(c.song)} <span>[${esc(c.diff)}]</span></span>`;
+  const toggle = window.densityView?.has(c.md5) ?
+    `<button class="density-toggle" type="button" data-chart="${c.md5}" aria-label="Density · ${label}" aria-controls="density-${c.md5}" aria-expanded="false">
+       ${icon("density")}${title}
+     </button>` : title;
   return `<tbody class="row">
     <tr class="entry">
       <td class="lv">${esc(table.symbol+c.level)}</td>
-      <th scope="row" class="track">
-        <span lang="ja" class="song-text">${esc(c.song)} <span>[${esc(c.diff)}]</span></span>
-      </th>
+      <th scope="row" class="track">${toggle}</th>
       <td class="credits">${esc(credits(c))}</td>
-      <td class="bpm">${esc(c.bpmRange || c.bpm)}</td>
-      <td class="notes" data-label="Notes">${c.notes.toLocaleString("en-US")}</td>
-      <td class="scr" data-label="SCR">${c.scratch}</td>
-      <td class="val" data-label="TOTAL">${c.total}</td>
       <td class="grab">
-        <a class="original" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="Song · ${esc(c.song)}">Song ↗</a>
-        <a class="get" href="${esc(c.link)}" download="${esc(c.file)}" aria-label="Chart · ${label}" title="${esc(c.file)}">Chart ↓</a>
+        <div class="file-actions">
+          <a class="original" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open song page · ${esc(c.song)}" title="Open song page">${icon("external")}Song</a>
+          <a class="get" href="${esc(c.link)}" download="${esc(c.file)}" aria-label="Download chart · ${label}" title="${esc(c.file)}">${icon("download")}Chart</a>
+        </div>
       </td>
+    </tr>
+    <tr id="density-${c.md5}" class="density-row" hidden>
+      <td colspan="4"></td>
     </tr>
   </tbody>`;
 }
+
+function showDensity(button, open) {
+  const key = button.dataset.chart;
+  const row = $(button.getAttribute("aria-controls"));
+  row.hidden = !open;
+  button.setAttribute("aria-expanded",String(open));
+  if (open) {
+    expanded.add(key);
+    window.densityView.draw(row.cells[0],key);
+  } else {
+    expanded.delete(key);
+    window.densityView.remove(row.cells[0]);
+  }
+}
+
+$("rows").addEventListener("click",event=>{
+  const button=event.target.closest(".density-toggle");
+  if (button) showDensity(button,!expanded.has(button.dataset.chart));
+});
 
 function render() {
   const term = normalized($("query").value);
@@ -41,8 +72,12 @@ function render() {
   rows.sort((a,b) => direction * compare(a,b));
   $("count").textContent = rows.length+" / "+table.charts.length+" charts";
   $("empty").hidden = rows.length !== 0;
+  window.densityView?.clear();
   for (const group of Array.from($("rows").tBodies)) group.remove();
   $("rows").insertAdjacentHTML("beforeend",rows.map(makeRow).join(""));
+  for (const button of $("rows").querySelectorAll(".density-toggle")) {
+    if (expanded.has(button.dataset.chart)) showDensity(button,true);
+  }
   for (const button of document.querySelectorAll("[data-sort]")) {
     button.parentElement.setAttribute("aria-sort",key!==button.dataset.sort ? "none" : direction===1 ? "ascending" : "descending");
   }
@@ -83,6 +118,7 @@ $("levels").onclick=e=>{
   render();
 };
 $("reset").onclick=()=>{
+  expanded.clear();
   selected="";
   key="level";
   direction=1;

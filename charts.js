@@ -1,5 +1,5 @@
 window.TABLE = {
-  "name": "AI発狂研究所",
+  "name": "KEIZのAI发狂bms研究所",
   "symbol": "Λ",
   "origin": "https://keiz2924.github.io/ai-bms-lab/",
   "updated": "2026-12-27",

@@ -1,4 +1,4 @@
-# AI発狂研究所 · Λ 7K
+# KEIZのAI发狂bms研究所 · Λ 7K
 
 [简体中文](README.zh-CN.md) · [Browse charts](https://keiz2924.github.io/ai-bms-lab/) · [Download all 11 charts](https://keiz2924.github.io/ai-bms-lab/AI-BMS-Lab-7K.zip)
 
@@ -28,9 +28,11 @@ For **キミを守る剣**, install the 7K chart in the original PMS song folder
 
 For **ユリアの歌**, use the compatible `julia_delayuta.bme` with the original EX song files. **クレオメ** and its original chart both reference `_BGA.wmv`. If the package has only `_BGA.mp4`, video playback depends on whether the player can match it by filename stem.
 
-The AI BMS Lab website uses English controls. The imported table keeps the name **AI発狂研究所**. The **Artist / Subartist** column shows both credits in full. Search for either name or the complete credit line. The table data preserves `artist` and `subartist` separately.
+The website and the UTF-8 table header use **KEIZのAI发狂bms研究所**. Controls are in English. Clients that convert the name to CP932 may substitute a character for `发`. The symbol Λ remains Shift_JIS compatible. The **Artist** column shows both credits in full. Search for either name or the complete credit line. The table data preserves `artist` and `subartist` separately.
 
-Λ indicates the table level. Notes include scratches. **翼** has a tempo range of 72–144 BPM and retains its original artist credit without an added chart author. The page opens at 150% scale. Titles are plain text. Use **Chart** to download a file or paste an MD5 into the search box to find a chart.
+Λ indicates the table level. Notes include scratches. **翼** has a tempo range of 72–144 BPM and retains its original artist credit without an added chart author. The page opens at 150% scale. **Song** opens the source page and **Chart** downloads the chart. Paste an MD5 into the search box to find a chart.
+
+Select a title to open its PatternScope density graph. Select it again to collapse it. Gray columns show the keys and red segments show the scratch count for each second. The green line marks the main tempo. The colored strip below the bars groups adjacent sections of the same pattern family. Drag the frame to move the selection or drag either edge to resize it. The initial selection covers the last 20 measures. Hover, tap or use the arrow keys to inspect a time. The previews work without a local service.
 
 ## Maintain the table
 
@@ -44,5 +46,7 @@ For an approved release, place the unchanged chart in `downloads/`. Record the t
 python build.py
 python build.py --check
 ```
+
+Refresh [density.js](density.js) from the BmsInfo preview of PatternScope when the approved files change. Each chart MD5 identifies the one-second key and scratch counts, section labels, tempo segments, default selection and burst intervals. The check compares the chart set, total note count and scratch count with the downloaded files.
 
 The build checks CP932, chart identity and note timing, then produces both table files, the site's data and the ZIP. Keep the binary file rules in [.gitattributes](.gitattributes) to preserve chart hashes.

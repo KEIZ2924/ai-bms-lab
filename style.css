@@ -45,8 +45,8 @@ input::placeholder { color: #8493a9; }
   gap: 6px;
 }
 .top { justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; }
-.title-row { gap: 8px; }
-h1 { font-size: 17px; line-height: 1.2; letter-spacing: .01em; }
+.title-row { gap: 8px; flex-wrap: wrap; }
+h1 { font-size: 17px; line-height: 1.25; letter-spacing: .01em; overflow-wrap: anywhere; }
 .badge {
   padding: 1px 7px;
   border: 1px solid #314b70;
@@ -115,24 +115,88 @@ thead button::after {
 }
 th[aria-sort="ascending"] button::after { transform: rotate(180deg); visibility: visible; }
 th[aria-sort="descending"] button::after { visibility: visible; }
-th.level { width: 6%; }
-th.credit { width: 29%; }
-th.tempo { width: 72px; }
-th.scratch { width: 6%; }
-th.quantity, th.total { width: 7%; }
-th.links { width: 13%; }
+th.level { width: 68px; }
+th.credit { width: 39%; }
+th.links { width: 170px; }
+thead .title button, thead .credit button { text-align: left; padding-left: 12px; }
+thead .title button { padding-left: 32px; }
+thead :is(.title, .credit) button::after { position: static; display: inline-block; margin: 0 0 2px 7px; }
 .entry > * { border-top: 1px solid #202737; }
 .entry:hover { background: #111823; }
+.entry:has([aria-expanded="true"]) { background: #121e30; }
 .lv { color: #99c6fc; font-weight: 600; }
-.track { text-align: left; font-weight: 500; padding: 7px 10px; }
-.song-text { display: block; overflow-wrap: anywhere; }
+.track { text-align: left; font-weight: 500; padding: 0 10px; }
+.density-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  padding: 8px 0;
+  height: auto;
+  border: 0;
+  border-radius: 3px;
+  text-align: left;
+  max-width: 100%;
+}
+.density-toggle svg { color: #748aa8; width: 14px; height: 14px; flex: none; }
+.density-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) { color: #b7d8ff; }
+.density-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) svg { color: #75baff; }
+.song-text { display: block; min-width: 0; overflow-wrap: anywhere; }
 .song-text span { color: #aac9f2; white-space: nowrap; }
-.credits, .bpm, .notes, .scr, .val { color: #c5d2e5; }
-.credits { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; padding-block: 6px; }
-.bpm, .grab { white-space: nowrap; }
-.grab a { display: inline-block; padding: 6px; }
-.original { color: #b0bfd3; }
-.get { color: #80b6ff; font-weight: 600; }
+.credits {
+  color: #c5d2e5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+  min-width: 0;
+  padding: 7px 12px;
+}
+.grab { padding: 6px 9px; }
+.file-actions { display: flex; gap: 6px; justify-content: center; }
+.file-actions a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: 70px;
+  min-height: 28px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.file-actions svg { width: 13px; height: 13px; flex: none; }
+.file-actions a:hover { text-decoration: none; }
+.file-actions .original { color: #becbde; background: #151c28; border-color: #303b4e; }
+.file-actions .original:hover { color: #eff6ff; background: #212d41; border-color: #536781; }
+.file-actions .get { color: #a8d1ff; background: #142b49; border-color: #285489; }
+.file-actions .get:hover { color: white; background: #245895; border-color: #4d92e6; }
+.density-row td {
+  padding: 6px 18px 9px;
+  background: #11151b;
+  border-top: 1px solid #213049;
+  text-align: left;
+}
+.density-plot { position: relative; height: clamp(120px, 8vw, 162px); width: 100%; cursor: crosshair; touch-action: pan-y; user-select: none; }
+.density-plot svg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.density-plot text { font: 11px Consolas, monospace; fill: #8d99aa; }
+.density-column.dimmed { opacity: .73725; }
+.density-marker { position: absolute; top: 3px; bottom: 18px; width: 1px; background: #e3efffc9; pointer-events: none; }
+.density-tip {
+  position: absolute;
+  top: 5px;
+  display: grid;
+  gap: 2px;
+  padding: 6px 9px;
+  max-width: 100%;
+  background: #0b111df5;
+  border: 1px solid #3b4d65;
+  border-radius: 6px;
+  font-size: 11.5px;
+  pointer-events: none;
+  box-shadow: 0 3px 12px #0005;
+}
+.density-tip span { color: #c3d2e9; }
 #empty { color: var(--dim); padding: 24px; text-align: center; }
 footer { gap: 6px 16px; flex-wrap: wrap; color: var(--dim); margin-top: 10px; font-size: 11.5px; }
 footer a { margin-left: auto; }
@@ -167,14 +231,12 @@ h3 { font-size: 13px; margin: 12px 0 4px; }
   border-radius: 6px;
   z-index: 2;
 }
-/* Breakpoints include the page zoom. A 1140px viewport fits 760 layout pixels. */
-@media (max-width: 1580px) {
-  th.links { width: 132px; }
-}
+/* The site's 1.5 zoom leaves 640 layout pixels at a 960px viewport. */
 @media (max-width: 1440px) {
   .actions { gap: 5px; }
   .actions > * { padding-inline: 8px; }
-  th.credit { width: 25.5%; }
+  th.level { width: 57px; }
+  th.credit { width: 36%; }
   .toolbar { margin-top: 10px; }
   #query { width: min(260px, 30%); }
 }
@@ -187,46 +249,46 @@ h3 { font-size: 13px; margin: 12px 0 4px; }
   #levels { grid-row: 2; flex-wrap: wrap; }
   #levels button { padding-inline: 7px; }
   #count { text-align: right; }
+  th.credit { width: 32%; }
+}
+@media (max-width: 960px) {
   .sheet { border: 0; }
-  table, tbody { display: block; }
+  table, tbody, .density-row, .density-row td { display: block; }
   thead { display: none; }
-  .row { border: 1px solid var(--line); border-radius: 7px; background: var(--panel); margin-bottom: 6px; }
-  .entry {
-    padding: 8px 10px;
-    display: grid;
-    grid-template-columns: 34px auto auto auto minmax(0,1fr) auto;
-    grid-template-areas:
-      "lv track track track track grab"
-      "lv credits credits credits credits grab"
-      "lv bpm notes scr val grab";
+  .row {
+    border: 1px solid var(--line);
     border-radius: 7px;
-    gap: 3px 5px;
+    background: var(--panel);
+    margin-bottom: 6px;
+  }
+  .entry {
+    padding: 9px;
+    display: grid;
+    grid-template-columns: 32px minmax(0,1fr) auto;
+    grid-template-areas: "lv track grab" "lv credits grab";
+    border-radius: 7px;
+    gap: 4px 7px;
   }
   .entry > * { padding: 0; height: auto; text-align: left; border: none; }
   .lv { grid-area: lv; font-size: 14px; }
   .track { grid-area: track; min-width: 0; font-size: 13px; }
+  .density-toggle { padding: 0; gap: 5px; }
   .credits { grid-area: credits; font-size: 12px; }
-  .bpm, .notes, .scr, .val { font-size: 11.5px; color: #a9b8cf; white-space: nowrap; }
-  .bpm { grid-area: bpm; }
-  .bpm::before { content: "BPM "; }
-  [data-label]::before { content: attr(data-label) " "; }
-  .notes { grid-area: notes; }
-  .scr { grid-area: scr; }
-  .val { grid-area: val; }
-  .grab { grid-area: grab; display: flex; align-items: center; gap: 5px; }
-  .grab a { padding: 6px 4px; }
+  .grab { grid-area: grab; align-self: center; }
+  .density-row td { height: auto; padding: 9px; border-radius: 0 0 7px 7px; }
 }
-@media (max-width: 780px) {
+@media (max-width: 810px) {
+  .file-actions { flex-direction: column; }
+}
+@media (max-width: 640px) {
   .entry {
-    grid-template-columns: 33px 1fr 1fr 60px;
-    grid-template-areas:
-      "lv track track grab"
-      "lv credits credits grab"
-      "lv bpm notes grab"
-      "lv scr val grab";
+    grid-template-columns: 30px minmax(0,1fr);
+    grid-template-areas: "lv track" "credits credits" "grab grab";
+    gap: 6px 4px;
   }
-  .grab { flex-direction: column-reverse; gap: 0; align-items: flex-end; justify-content: center; }
-  .grab a { padding: 6px 0; }
+  .song-text span { white-space: normal; }
+  .file-actions { flex-direction: row; padding-top: 2px; }
+  .file-actions a { flex: 1; min-height: 30px; }
 }
 @media (max-width: 620px) {
   .actions { display: grid; grid-template-columns: 1fr 1fr; }
@@ -234,25 +296,13 @@ h3 { font-size: 13px; margin: 12px 0 4px; }
   #instructions { grid-column: 1 / -1; }
   #levels, #count { grid-column: 1 / -1; margin-left: 0; text-align: left; }
   #levels button { min-width: 0; padding-inline: 5px; flex: 1 0 auto; }
-  .entry {
-    padding: 8px;
-    grid-template-columns: 29px minmax(0,1fr) minmax(0,1.4fr);
-    grid-template-areas:
-      "lv track track"
-      "credits credits credits"
-      "bpm bpm notes"
-      "scr scr val"
-      "grab grab grab";
-    gap: 4px;
-  }
-  .song-text span { white-space: normal; }
-  .grab { flex-direction: row; justify-content: space-between; padding-top: 3px; }
-  .grab a { padding: 5px 3px; }
   .url { flex-wrap: wrap; }
 }
 @media (max-width: 420px) {
   .title-row { flex-wrap: wrap; gap: 4px; }
-  .entry { padding: 6px; }
+  .entry { padding: 8px; }
+  h1 { font-size: 14px; }
+  .title-row img { width: 20px; height: auto; }
   .actions { grid-template-columns: 1fr; }
   #query { grid-column: 1 / -1; }
   #count { grid-area: 3 / 1; }

@@ -54,6 +54,33 @@ def parse(raw):
                 rank=int(fields['RANK']), total=float(fields['TOTAL']), **tempo_range)
 
 
+def check_density(web):
+    # Snapshots are generated separately from the installed PatternScope viewer.
+    text = (ROOT/'density.js').read_text('utf8')
+    prefix = 'window.CHART_DENSITY = '
+    assert text.startswith(prefix) and text.endswith(';\n')
+    result = json.loads(text[len(prefix):-2])
+    colors, graphs = result['colors'], result['charts']
+    assert all(re.fullmatch(r'#[a-f0-9]{6}',c) for c in colors.values())
+    assert set(graphs) == {item['md5'] for item in web}, 'Regenerate density.js for the approved files'
+    for item in web:
+        g = graphs[item['md5']]
+        bins, parts, duration = g['bins'], g['sections'], g['duration']
+        assert duration > 0 and len(bins) == (duration+999999)//1000000
+        assert parts[0][0] == 0 and parts[-1][0] < duration
+        assert all(a[0] < b[0] for a,b in zip(parts,parts[1:]))
+        assert all(family in colors and name and avg >= 0 for _,family,name,avg in parts)
+        assert all(0 <= a < b <= duration for a,b in g['bursts'])
+        assert 0 <= g['focus'] < duration
+        assert g['speeds'][0][0] == 0 and g['speeds'][-1][1] == duration
+        assert all(0 <= a < b <= duration and re.fullmatch(r'#[a-f0-9]{6}',color)
+                   and (offset is None or -3 <= offset <= 3) for a,b,color,offset in g['speeds'])
+        assert all(isinstance(x,int) and x >= 0 for row in bins for x in row)
+        assert all(index < len(parts) for k,s,index in bins)
+        assert sum(k+s for k,s,index in bins) == item['notes']
+        assert sum(s for k,s,index in bins) == item['scratch']
+
+
 def generate():
     config = json.loads((ROOT/'site.json').read_text('utf8'))
     symbol = config['symbol']
@@ -101,6 +128,8 @@ def generate():
     header = dict(name=config['name'], symbol=symbol, tag=symbol, data_url='data.json',
                   mode='beat-7k', level_order=order)
     website = dict(**config,charts=web)
+    if '--check' in sys.argv:
+        check_density(web)
     return {'data.json':encode(public), 'header.json':encode(header),
             'charts.js':b'window.TABLE = '+encode(website).rstrip()+b';\n',
             'AI-BMS-Lab-7K.zip':bundle.getvalue()}
