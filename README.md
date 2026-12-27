@@ -1,21 +1,26 @@
 # AI発狂研究所 · Λ 7K
 
-[简体中文](README.zh-CN.md) · [Browse charts](https://keiz2924.github.io/ai-bms-lab/) · [Download all four charts](https://keiz2924.github.io/ai-bms-lab/AI-BMS-Lab-7K.zip)
+[简体中文](README.zh-CN.md) · [Browse charts](https://keiz2924.github.io/ai-bms-lab/) · [Download all seven charts](https://keiz2924.github.io/ai-bms-lab/AI-BMS-Lab-7K.zip)
 
 Add `https://keiz2924.github.io/ai-bms-lab/` to your BMS player's difficulty table settings and refresh. Importing the table adds the song list. To play, install the charts separately.
 
 ## Install the charts
 
 1. Follow the **Song** link in the table to find the original release. You need the matching BMS song package, including its audio and images.
-2. Download a single chart or extract the collection ZIP. It contains only the four `.bme` files by `obj.AI発狂研究所`.
+2. Download a single chart or extract the collection ZIP. It contains only the seven `.bme` files by `obj.AI発狂研究所`.
 3. Put each chart next to its original BMS file and rescan your library. Both Bit Runner versions belong in the same folder.
 
 | Level | Song · Artist | Chart |
 | --- | --- | --- |
+| Λ8 | 透明すぎた僕らの夏は。 · Setca. feat. 音崎リタ mov:tolz | [陽炎](https://keiz2924.github.io/ai-bms-lab/downloads/Toumei_Kagerou.bme) |
 | Λ9 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner-](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner-.bme) |
 | Λ10 | Twilight · Alicia* | [ズレタソガレ](https://keiz2924.github.io/ai-bms-lab/downloads/Twilight%5BZureTasogare%5D.bme) |
 | Λ11 | その斯くも美しき紅に · 天音 | [緋の綾](https://keiz2924.github.io/ai-bms-lab/downloads/kourou_HiNoAya.bme) |
+| Λ11 | キミを守る剣 · 髭姫 feat.しゆ · LYRICS：茜 BGI：アカツキユウ | [誓約](https://keiz2924.github.io/ai-bms-lab/downloads/KimiWoMamoruTsurugi_Seiyaku.bme) |
+| Λ12 | Start over agaIn (BMS Edit) · Sakamiya feat.一花 · img:ttv | [7Key/Phantasm?](https://keiz2924.github.io/ai-bms-lab/downloads/Start_over_agaIn_PHANTASM.bme) |
 | Λ12 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner.bme) |
+
+For **キミを守る剣**, install the 7K chart in the original PMS song folder. The table uses the included EX chart to identify the song package.
 
 The AI BMS Lab website uses English controls. The imported table keeps the name **AI発狂研究所**. The **Artist / Subartist** column shows both credits in full. Search for either name or the complete credit line. The table data preserves `artist` and `subartist` separately.
 

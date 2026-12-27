@@ -1,5 +1,21 @@
 [
   {
+    "level": "8",
+    "title": "透明すぎた僕らの夏は。 [陽炎]",
+    "artist": "Setca. feat. 音崎リタ mov:tolz",
+    "subartist": "obj.AI発狂研究所",
+    "md5": "622fec0796110056f0ab78911e03f14b",
+    "sha256": "495f401d6760ffe6651a820dca97049ee73ce6d5d503c8fc3822dcc23ae2dc19",
+    "org_md5": "a9eb554504e796cba98dd5f1eb6ee101",
+    "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=133&num=370",
+    "url_diff": "https://keiz2924.github.io/ai-bms-lab/downloads/Toumei_Kagerou.bme",
+    "name_diff": "[陽炎]",
+    "mode": "beat-7k",
+    "note": 3422,
+    "judge": 3,
+    "total": 684.0
+  },
+  {
     "level": "9",
     "title": "□浪漫 電脳 進行形！□ [Bit Runner-]",
     "artist": "暮狛",
@@ -46,6 +62,38 @@
     "note": 3814,
     "judge": 3,
     "total": 750.0
+  },
+  {
+    "level": "11",
+    "title": "キミを守る剣 [誓約]",
+    "artist": "髭姫 feat.しゆ",
+    "subartist": "LYRICS：茜 BGI：アカツキユウ / obj.AI発狂研究所",
+    "md5": "4a426a47f749ffa57074c6316d9f77c0",
+    "sha256": "97a4de63147e3f0e0be7ec550c2fcffa77c477fa9dec50725312f81467ce1944",
+    "org_md5": "66290de28e9a0b37f6bd8cc582e3b440",
+    "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=89&num=18",
+    "url_diff": "https://keiz2924.github.io/ai-bms-lab/downloads/KimiWoMamoruTsurugi_Seiyaku.bme",
+    "name_diff": "[誓約]",
+    "mode": "beat-7k",
+    "note": 3974,
+    "judge": 3,
+    "total": 795.0
+  },
+  {
+    "level": "12",
+    "title": "Start over agaIn (BMS Edit) [7Key/Phantasm?]",
+    "artist": "Sakamiya feat.一花",
+    "subartist": "img:ttv / obj.AI発狂研究所",
+    "md5": "bb73d9a657894e11f4524f266eae107c",
+    "sha256": "8e812bed1c946235763c2c312f7ac705456335a07fb91287ce6d993ad8a0e358",
+    "org_md5": "c6a71d3a6d1311146aeff1b371c8fc19",
+    "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=133&num=419",
+    "url_diff": "https://keiz2924.github.io/ai-bms-lab/downloads/Start_over_agaIn_PHANTASM.bme",
+    "name_diff": "[7Key/Phantasm?]",
+    "mode": "beat-7k",
+    "note": 4558,
+    "judge": 3,
+    "total": 1200.0
   },
   {
     "level": "12",
