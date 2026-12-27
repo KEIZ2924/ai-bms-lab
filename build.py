@@ -23,13 +23,18 @@ def parse(raw):
     doc = raw.decode('cp932')
     assert doc.encode('cp932') == raw
     fields = dict(re.findall(r'^#([A-Z]+)[ \t]+([^\r\n]+)', doc, re.M))
-    assert fields['PLAYER'] == '1' and fields['ARTIST'].strip() and fields['SUBARTIST'].strip()
-    assert not re.search(r'(?im)^#(?:IF|RANDOM|LNOBJ|STOP|BPM\w\w|[0-9]{3}(?:03|08|09|[25-9]\w):)',doc)
+    assert fields['PLAYER'] == '1' and fields['ARTIST'].strip()
+    assert not re.search(r'(?im)^#(?:IF|RANDOM|LNOBJ|STOP|BPM\w\w|[0-9]{3}(?:08|09|[25-9]\w):)',doc)
     assert not re.search(r'(?i)(?:https?://|[a-z]:\\|@|[.][.][/\\])',doc)
     bpm = int(fields['BPM'])
+    tempos = {bpm}
     scale = dict((int(n),Fraction(v)) for n,v in re.findall(r'^#(\d{3})02:(\S+)',doc,re.M))
     events = []
     for n,channel,body in re.findall(r'^#(\d{3})(\w\w):(\S+)', doc, re.M):
+        if channel == '03':
+            assert re.fullmatch(r'(?:[0-9A-Fa-f]{2})+', body)
+            tempos.update(int(pair,16) for pair in re.findall('..',body) if pair != '00')
+            continue
         if channel not in LANES:
             continue
         assert len(body)%2 == 0
@@ -40,12 +45,13 @@ def parse(raw):
     assert bpm > 0 and all(factor > 0 for factor in scale.values())
     count = Counter(lane for _,_,lane in events)
     assert all(count[k] for k in LANES)
-    title = fields['TITLE']
+    title = ' '.join(part.strip() for part in (fields['TITLE'],fields.get('SUBTITLE','')) if part.strip())
     song,subtitle = re.fullmatch(r'(.+) \[([^\]]+)\]',title).groups()
+    tempo_range = {'bpmRange': f'{min(tempos)}–{max(tempos)}'} if len(tempos)>1 else {}
     return dict(title=title, song=song, diff=subtitle, artist=fields['ARTIST'],
-                subartist=fields['SUBARTIST'], bpm=bpm, notes=len(events), scratch=count['16'],
+                subartist=fields.get('SUBARTIST',''), bpm=bpm, notes=len(events), scratch=count['16'],
                 genre=fields['GENRE'], playlevel=fields['PLAYLEVEL'], difficulty=fields['DIFFICULTY'],
-                rank=int(fields['RANK']), total=float(fields['TOTAL']))
+                rank=int(fields['RANK']), total=float(fields['TOTAL']), **tempo_range)
 
 
 def generate():

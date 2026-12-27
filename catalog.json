@@ -29,6 +29,20 @@
   },
   {
     "level": "11",
+    "file": "_cleome_7k_papillon.bms",
+    "md5": "3df3d16d88d9ae08221dbda0ebdb85c7",
+    "org_md5": "3aa79e3e2bfddb4f07916372c077bf89",
+    "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=152&num=8"
+  },
+  {
+    "level": "11",
+    "file": "_hisyou-tensei-vo-tsubasa.bme",
+    "md5": "4d478925a363525abb8fd396ed4a4751",
+    "org_md5": "37a1f5ff1f4f25760c19ec7b77349758",
+    "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=48&num=3"
+  },
+  {
+    "level": "11",
     "file": "kourou_HiNoAya.bme",
     "md5": "6f6aeea9b0cd1af65f55b62dc965e459",
     "org_md5": "c0d453d2b01c4149aab7d8a1f5232bf6",
@@ -47,5 +61,19 @@
     "md5": "bb73d9a657894e11f4524f266eae107c",
     "org_md5": "c6a71d3a6d1311146aeff1b371c8fc19",
     "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=133&num=419"
+  },
+  {
+    "level": "12",
+    "file": "_rigel_7k_blue_supergiant.bms",
+    "md5": "1c2cd9587f6ec763de9dbd3d201642cc",
+    "org_md5": "4db7c023341cf02f961846d7c0dcaa7a",
+    "url": "https://bmssearch.net/bmses/myKtLIlFmRrZ5-"
+  },
+  {
+    "level": "12",
+    "file": "julia_delayuta.bme",
+    "md5": "586083453b73a324459646616ee30f0e",
+    "org_md5": "8a12a9ede9a09b635155a39e38c0aec3",
+    "url": "https://tm2.toymusical.net/download.html"
   }
 ]

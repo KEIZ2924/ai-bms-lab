@@ -4,42 +4,26 @@ const table = window.TABLE;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const normalized = str => str.normalize("NFKC").toLowerCase().trim();
-const credits = chart => chart.artist + " / " + chart.subartist;
-const opened = new Set();
+const credits = chart => [chart.artist, chart.subartist].filter(Boolean).join(" / ");
 const levels = [...new Set(table.charts.map(c => c.level))];
 let key = "level", direction = 1, selected = "", timer;
 
 function makeRow(c) {
-  const open = opened.has(c.md5);
   const label = esc(table.symbol + c.level + " " + c.title);
-  return `<tbody class="row ${open?"open":""}" data-id="${c.md5}">
+  return `<tbody class="row">
     <tr class="entry">
       <td class="lv">${esc(table.symbol+c.level)}</td>
       <th scope="row" class="track">
-        <button class="song" aria-label="Chart details · ${label}" aria-expanded="${open}" aria-controls="info-${c.md5}">
-          <span class="toggle" aria-hidden="true"></span>
-          <span lang="ja" class="song-text">${esc(c.song)} <span>[${esc(c.diff)}]</span></span>
-        </button>
+        <span lang="ja" class="song-text">${esc(c.song)} <span>[${esc(c.diff)}]</span></span>
       </th>
       <td class="credits">${esc(credits(c))}</td>
-      <td class="bpm">${c.bpm}</td>
+      <td class="bpm">${esc(c.bpmRange || c.bpm)}</td>
       <td class="notes" data-label="Notes">${c.notes.toLocaleString("en-US")}</td>
       <td class="scr" data-label="SCR">${c.scratch}</td>
-      <td class="val">${c.total}</td>
+      <td class="val" data-label="TOTAL">${c.total}</td>
       <td class="grab">
         <a class="original" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="Song · ${esc(c.song)}">Song ↗</a>
         <a class="get" href="${esc(c.link)}" download="${esc(c.file)}" aria-label="Chart · ${label}" title="${esc(c.file)}">Chart ↓</a>
-      </td>
-    </tr>
-    <tr class="details" id="info-${c.md5}" ${open?"":"hidden"}>
-      <td colspan="8">
-        <div class="stats">
-          <span>Genre <b>${esc(c.genre)}</b></span>
-          <span>RANK <b>${c.rank}</b></span><span>PLAYLEVEL <b>${esc(c.playlevel)}</b></span>
-          <span>DIFFICULTY <b>${esc(c.difficulty)}</b></span><span class="compact-total">TOTAL <b>${c.total}</b></span>
-          <span>${esc(c.file)}</span>
-          <button class="hash" title="Copy MD5">MD5 <span>${c.md5}</span></button>
-        </div>
       </td>
     </tr>
   </tbody>`;
@@ -72,17 +56,11 @@ function notify(message) {
   toast.textContent=message;
   timer=setTimeout(()=>toast.textContent="",2300);
 }
-async function copy(value, message, hashText) {
+async function copy(value, message) {
   try{
     await navigator.clipboard.writeText(value);
     notify(message);
   }catch{
-    if(hashText){
-      const selection=window.getSelection();
-      selection.selectAllChildren(hashText);
-      notify("Copy the selected MD5 manually");
-      return;
-    }
     if(!$("info").open)$("info").showModal();
     $("address").select();
     notify("Copy the selected URL manually");
@@ -97,17 +75,6 @@ $("info").addEventListener("click",e=>{if(e.target===$("info")){
   const r=e.target.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();
 }});
-$("rows").onclick=e=>{
-  const row=e.target.closest(".row");
-  if(!row||e.target.closest("a"))return;
-  const id=row.dataset.id;
-  if(e.target.closest(".hash")){copy(id,"MD5 copied",row.querySelector(".hash span"));return;}
-  if(!e.target.closest(".entry"))return;
-  const open=row.classList.toggle("open");
-  if(open)opened.add(id);else opened.delete(id);
-  row.querySelector(".details").hidden=!open;
-  row.querySelectorAll("[aria-expanded]").forEach(button=>button.setAttribute("aria-expanded",String(open)));
-};
 $("query").oninput=render;
 $("levels").onclick=e=>{
   const button=e.target.closest("button[data-level]");

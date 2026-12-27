@@ -1,13 +1,13 @@
 # AI発狂研究所 · Λ 7K
 
-[简体中文](README.zh-CN.md) · [Browse charts](https://keiz2924.github.io/ai-bms-lab/) · [Download all seven charts](https://keiz2924.github.io/ai-bms-lab/AI-BMS-Lab-7K.zip)
+[简体中文](README.zh-CN.md) · [Browse charts](https://keiz2924.github.io/ai-bms-lab/) · [Download all 11 charts](https://keiz2924.github.io/ai-bms-lab/AI-BMS-Lab-7K.zip)
 
 Add `https://keiz2924.github.io/ai-bms-lab/` to your BMS player's difficulty table settings and refresh. Importing the table adds the song list. To play, install the charts separately.
 
 ## Install the charts
 
 1. Follow the **Song** link in the table to find the original release. You need the matching BMS song package, including its audio and images.
-2. Download a single chart or extract the collection ZIP. It contains only the seven `.bme` files by `obj.AI発狂研究所`.
+2. Download a single chart or extract the collection ZIP. The ZIP contains nine `.bme` and two `.bms` files. Install the original song packages separately.
 3. Put each chart next to its original BMS file and rescan your library. Both Bit Runner versions belong in the same folder.
 
 | Level | Song · Artist | Chart |
@@ -17,14 +17,20 @@ Add `https://keiz2924.github.io/ai-bms-lab/` to your BMS player's difficulty tab
 | Λ10 | Twilight · Alicia* | [ズレタソガレ](https://keiz2924.github.io/ai-bms-lab/downloads/Twilight%5BZureTasogare%5D.bme) |
 | Λ11 | その斯くも美しき紅に · 天音 | [緋の綾](https://keiz2924.github.io/ai-bms-lab/downloads/kourou_HiNoAya.bme) |
 | Λ11 | キミを守る剣 · 髭姫 feat.しゆ · LYRICS：茜 BGI：アカツキユウ | [誓約](https://keiz2924.github.io/ai-bms-lab/downloads/KimiWoMamoruTsurugi_Seiyaku.bme) |
+| Λ11 | クレオメ · ProjectG feat. 東 雪蓮 · obj:Gemini4 Neon | [Papillon](https://keiz2924.github.io/ai-bms-lab/downloads/_cleome_7k_papillon.bms) |
+| Λ11 | 飛翔転生 -vocal ver- · RainDrops | [翼](https://keiz2924.github.io/ai-bms-lab/downloads/_hisyou-tensei-vo-tsubasa.bme) |
+| Λ12 | Rigel · ridis · obj:Gemini4 Neon | [Blue Supergiant](https://keiz2924.github.io/ai-bms-lab/downloads/_rigel_7k_blue_supergiant.bms) |
 | Λ12 | Start over agaIn (BMS Edit) · Sakamiya feat.一花 · img:ttv | [7Key/Phantasm?](https://keiz2924.github.io/ai-bms-lab/downloads/Start_over_agaIn_PHANTASM.bme) |
 | Λ12 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner.bme) |
+| Λ12 | ユリアの歌 · ぷらすちっくとユリアさん feat.來香 滄/obj:KZ | [ディレイの歌](https://keiz2924.github.io/ai-bms-lab/downloads/julia_delayuta.bme) |
 
 For **キミを守る剣**, install the 7K chart in the original PMS song folder. The table uses the included EX chart to identify the song package.
 
+For **ユリアの歌**, use the compatible `julia_delayuta.bme` with the original EX song files. **クレオメ** and its original chart both reference `_BGA.wmv`. If the package has only `_BGA.mp4`, video playback depends on whether the player can match it by filename stem.
+
 The AI BMS Lab website uses English controls. The imported table keeps the name **AI発狂研究所**. The **Artist / Subartist** column shows both credits in full. Search for either name or the complete credit line. The table data preserves `artist` and `subartist` separately.
 
-Λ is the level assigned in this table. Select a chart title to see the original `#PLAYLEVEL`, `#DIFFICULTY`, `#RANK`, genre, filename and MD5. The note count includes scratches. The downloadable files keep their original bytes.
+Λ indicates the table level. Notes include scratches. **翼** has a tempo range of 72–144 BPM and retains its original artist credit without an added chart author. The page opens at 150% scale. Titles are plain text. Use **Chart** to download a file or paste an MD5 into the search box to find a chart.
 
 ## Maintain the table
 
@@ -32,7 +38,7 @@ Use the installed filename exactly, including its case, spaces and brackets. The
 
 The page points to [header.json](header.json), which points to [data.json](data.json). Each entry identifies the distributed chart by `md5` and `sha256`, a reference chart in the matching original release by `org_md5`, and the direct chart download by `url_diff`.
 
-For an approved release, place the unchanged chart in `downloads/`. Record the table level, filename, chart MD5, reference MD5 and song page in [catalog.json](catalog.json), then update the date in [site.json](site.json). Run the following with the Python 3.11+ standard library. The builder supports this collection's constant-BPM 7K tap charts. Extend the parser before adding other formats.
+For an approved release, place the unchanged chart in `downloads/`. Record the table level, filename, chart MD5, reference MD5 and song page in [catalog.json](catalog.json), then update the date in [site.json](site.json). Run the following with the Python 3.11+ standard library. The builder reads 7K tap charts with a fixed BPM or direct hexadecimal tempo changes on channel `03`. It combines `#TITLE` with an optional `#SUBTITLE` and accepts charts without `#SUBARTIST`. Extend the parser before adding other formats.
 
 ```sh
 python build.py

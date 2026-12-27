@@ -80,6 +80,54 @@
     "total": 795.0
   },
   {
+    "level": "11",
+    "title": "クレオメ [Papillon]",
+    "artist": "ProjectG feat. 東 雪蓮",
+    "subartist": "obj:Gemini4 Neon",
+    "md5": "3df3d16d88d9ae08221dbda0ebdb85c7",
+    "sha256": "35b0c748f1bc5285bb8fc0f9196653a964cc00598016d1504e70a52370cfa74c",
+    "org_md5": "3aa79e3e2bfddb4f07916372c077bf89",
+    "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=152&num=8",
+    "url_diff": "https://keiz2924.github.io/ai-bms-lab/downloads/_cleome_7k_papillon.bms",
+    "name_diff": "[Papillon]",
+    "mode": "beat-7k",
+    "note": 3249,
+    "judge": 3,
+    "total": 747.0
+  },
+  {
+    "level": "11",
+    "title": "飛翔転生 -vocal ver- [翼]",
+    "artist": "RainDrops",
+    "subartist": "",
+    "md5": "4d478925a363525abb8fd396ed4a4751",
+    "sha256": "dd748cc097084d89f1c7b136cce9efc01f2df14fb11c52578d87c614ef781a8a",
+    "org_md5": "37a1f5ff1f4f25760c19ec7b77349758",
+    "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=48&num=3",
+    "url_diff": "https://keiz2924.github.io/ai-bms-lab/downloads/_hisyou-tensei-vo-tsubasa.bme",
+    "name_diff": "[翼]",
+    "mode": "beat-7k",
+    "note": 5236,
+    "judge": 3,
+    "total": 1047.0
+  },
+  {
+    "level": "12",
+    "title": "Rigel [Blue Supergiant]",
+    "artist": "ridis",
+    "subartist": "obj:Gemini4 Neon",
+    "md5": "1c2cd9587f6ec763de9dbd3d201642cc",
+    "sha256": "8964061ac95225b768f5ce3cfef18f1aa918ee85f52b6525bfc2db413224e459",
+    "org_md5": "4db7c023341cf02f961846d7c0dcaa7a",
+    "url": "https://bmssearch.net/bmses/myKtLIlFmRrZ5-",
+    "url_diff": "https://keiz2924.github.io/ai-bms-lab/downloads/_rigel_7k_blue_supergiant.bms",
+    "name_diff": "[Blue Supergiant]",
+    "mode": "beat-7k",
+    "note": 5439,
+    "judge": 3,
+    "total": 1088.0
+  },
+  {
     "level": "12",
     "title": "Start over agaIn (BMS Edit) [7Key/Phantasm?]",
     "artist": "Sakamiya feat.一花",
@@ -110,5 +158,21 @@
     "note": 4200,
     "judge": 3,
     "total": 840.0
+  },
+  {
+    "level": "12",
+    "title": "ユリアの歌 [ディレイの歌]",
+    "artist": "ぷらすちっくとユリアさん feat.來香 滄/obj:KZ",
+    "subartist": "",
+    "md5": "586083453b73a324459646616ee30f0e",
+    "sha256": "b4d7d2977e85a00de08ef78197b38699fb6474469da4fe1f5c66329b5fc71b50",
+    "org_md5": "8a12a9ede9a09b635155a39e38c0aec3",
+    "url": "https://tm2.toymusical.net/download.html",
+    "url_diff": "https://keiz2924.github.io/ai-bms-lab/downloads/julia_delayuta.bme",
+    "name_diff": "[ディレイの歌]",
+    "mode": "beat-7k",
+    "note": 3628,
+    "judge": 3,
+    "total": 745.0
   }
 ]
