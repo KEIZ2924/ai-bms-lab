@@ -6,7 +6,7 @@
 
 ## 安装差分
 
-1. 点击表中的「原曲」链接，找到原曲作品页。请准备好对应的 BMS 原曲包，包括音源与图片。
+1. 点击表中的 **Song** 链接，找到原曲作品页。请准备好对应的 BMS 原曲包，包括音源与图片。
 2. 下载单张差分，或解压合集 ZIP。压缩包里只有 `obj.AI発狂研究所` 的 4 个 `.bme` 文件。
 3. 将差分与对应的原谱放进同一文件夹，重新扫描曲库。两个 Bit Runner 版本共用一个原曲文件夹。
 
@@ -17,7 +17,9 @@
 | Λ11 | その斯くも美しき紅に · 天音 | [緋の綾](https://keiz2924.github.io/ai-bms-lab/downloads/kourou_HiNoAya.bme) |
 | Λ12 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner.bme) |
 
-Λ 表示本表收录等级。点击曲名可查看原文件的 `#PLAYLEVEL`、`#DIFFICULTY`、`#RANK`、署名、文件名和 MD5。物量包含皿。下载文件与发布原件逐字节一致。
+AI BMS Lab 网页使用英文界面，导入客户端的表名保留 **AI発狂研究所**。每行完整显示谱面的 `#ARTIST` 和 `#SUBARTIST` 署名，两项均可搜索。
+
+Λ 表示本表收录等级。点击曲名可查看原文件的 `#PLAYLEVEL`、`#DIFFICULTY`、`#RANK`、曲风、文件名和 MD5。物量包含皿。下载文件与发布原件逐字节一致。
 
 ## 维护难易度表
 

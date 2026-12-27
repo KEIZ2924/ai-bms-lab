@@ -1,73 +1,76 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="bmstable" content="header.json">
   <meta name="theme-color" content="#0b0d12">
-  <meta name="description" content="AI発狂研究所 · Λ 7K BMS 差分難易度表 / 7K BMS chart downloads and difficulty table.">
-  <title>AI発狂研究所 · Λ 7K BMS</title>
+  <meta name="description" content="Browse the AI BMS Lab 7K difficulty table and download individual charts or the full ZIP.">
+  <title>AI BMS Lab · Λ 7K Difficulty Table</title>
   <link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="charts.js?v=3"></script>
-  <script defer src="app.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="charts.js?v=4"></script>
+  <script defer src="app.js?v=4"></script>
 </head>
 <body>
   <header class="top">
     <div class="intro">
       <div class="title-row">
         <img src="mark.svg?v=2" width="29" height="23" alt="">
-        <h1 lang="ja">AI発狂研究所</h1>
+        <h1>AI BMS Lab</h1>
         <span class="badge">Λ 7K</span>
       </div>
-      <p id="subtitle" data-i="sub">BMS 差分难易度表 · 仅提供谱面，需另备原曲包。</p>
+      <p id="subtitle">BMS difficulty table · Charts require the original song files.</p>
     </div>
     <div class="actions">
-      <button id="copyTable" class="primary" data-i="copyTable">复制难易度表链接</button>
-      <a class="bundle" href="AI-BMS-Lab-7K.zip" download>↓ <span data-i="bundle">打包下载</span> ZIP</a>
-      <button id="instructions" class="quiet" data-i="help">使用指南</button>
-      <select id="langs" aria-label="Language">
-        <option value="zh-CN">简体中文</option>
-        <option value="ja">日本語</option>
-        <option value="en">English</option>
-      </select>
+      <button id="copyTable" class="primary">Copy table URL</button>
+      <a class="bundle" href="AI-BMS-Lab-7K.zip" download>↓ Download ZIP</a>
+      <button id="instructions" class="quiet" aria-haspopup="dialog">Guide</button>
     </div>
   </header>
   <main>
     <div class="toolbar">
-      <input id="query" type="search" autocomplete="off" placeholder="曲名、差分、作者或 MD5">
-      <div id="levels" role="group"></div>
-      <button id="reset" class="quiet" data-i="reset">重置</button>
+      <input id="query" type="search" autocomplete="off" aria-label="Search by title, chart, artist, subartist or MD5" placeholder="Title, chart, artist, subartist or MD5">
+      <div id="levels" role="group" aria-label="Filter by level"></div>
+      <button id="reset" class="quiet">Reset</button>
       <span id="count" aria-live="polite"></span>
     </div>
     <div class="sheet">
-      <table id="rows" aria-labelledby="subtitle">
+      <table id="rows" aria-label="7K BMS difficulty table">
         <thead>
           <tr>
-            <th scope="col" class="level"><button data-sort="level" data-i="level">等级</button></th>
-            <th scope="col" class="title"><button data-sort="song" data-i="name">曲目 / 差分</button></th>
-            <th scope="col" class="credit"><button data-sort="artist" data-i="artist">作者</button></th>
+            <th scope="col" class="level"><button data-sort="level">Level</button></th>
+            <th scope="col" class="title"><button data-sort="song">Song / Chart</button></th>
+            <th scope="col" class="credit"><button data-sort="artist">Artist</button></th>
+            <th scope="col" class="subcredit"><button data-sort="subartist">Subartist</button></th>
             <th scope="col" class="tempo"><button data-sort="bpm">BPM</button></th>
-            <th scope="col" class="quantity"><button data-sort="notes" data-i="notes">物量</button></th>
-            <th scope="col" class="scratch"><button data-sort="scratch" data-i="scratch">皿</button></th>
+            <th scope="col" class="quantity"><button data-sort="notes">Notes</button></th>
+            <th scope="col" class="scratch"><button data-sort="scratch" title="Scratches">SCR</button></th>
             <th scope="col" class="total"><button data-sort="total">TOTAL</button></th>
-            <th scope="col" class="links" data-i="download">下载</th>
+            <th scope="col" class="links">Download</th>
           </tr>
         </thead>
       </table>
-      <p id="empty" hidden data-i="empty">没有符合条件的差分</p>
+      <p id="empty" hidden>No matching charts</p>
     </div>
     <noscript><a href="AI-BMS-Lab-7K.zip">Download all charts</a> · <a href="data.json">data.json</a></noscript>
   </main>
   <footer>
-    <span id="note" data-i="note"></span>
+    <span id="note">Select a title for chart details and MD5.</span>
     <span id="date"></span>
     <a href="data.json">data.json</a>
   </footer>
   <dialog id="info" aria-labelledby="infoTitle">
-    <div class="dialog-top"><h2 id="infoTitle" data-i="help">使用指南</h2><button id="closeInfo">×</button></div>
-    <div id="steps"></div>
-    <div class="url"><input readonly id="address" aria-label="Table URL"><button id="copyAgain" data-i="copy">复制</button></div>
+    <div class="dialog-top"><h2 id="infoTitle">Installation guide</h2><button id="closeInfo" aria-label="Close">×</button></div>
+    <div id="steps">
+      <h3>Get the song</h3>
+      <p>If you need the original BMS package, follow the Song link in the table.</p>
+      <h3>Install the chart</h3>
+      <p>Select Chart to download a single .bme file or extract the ZIP. Place each chart in its original song folder and rescan your library.</p>
+      <h3>Import the table</h3>
+      <p>Add the URL below to your player's difficulty table settings and refresh. Λ indicates the table level. Each chart keeps its own #PLAYLEVEL.</p>
+    </div>
+    <div class="url"><input readonly id="address" aria-label="Table URL"><button id="copyAgain" aria-label="Copy table URL">Copy</button></div>
   </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>

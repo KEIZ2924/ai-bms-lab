@@ -21,7 +21,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 h1, h2, h3, p { margin: 0; }
-button, select, input, .bundle {
+button, input, .bundle {
   padding: 0 10px;
   height: 34px;
   border: 1px solid var(--line);
@@ -30,11 +30,11 @@ button, select, input, .bundle {
   color: inherit;
   font: inherit;
 }
-a, button, select { cursor: pointer; }
+a, button { cursor: pointer; }
 button, a { touch-action: manipulation; }
 a { text-decoration: none; color: var(--link); }
 a:hover { text-decoration: underline; }
-button:hover, select:hover, input:hover { border-color: var(--blue); }
+button:hover, input:hover { border-color: var(--blue); }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 input::placeholder { color: #8493a9; }
 .quiet { background: transparent; color: #b8c8dd; }
@@ -114,11 +114,12 @@ thead button::after {
 }
 th[aria-sort="ascending"] button::after { transform: rotate(180deg); visibility: visible; }
 th[aria-sort="descending"] button::after { visibility: visible; }
-th.level { width: 7%; }
-th.credit { width: 13%; }
-th.tempo, th.scratch { width: 7%; }
-th.quantity, th.total { width: 8%; }
-th.links { width: 15%; }
+th.level { width: 6%; }
+th.credit { width: 10%; }
+th.subcredit { width: 15%; }
+th.tempo, th.scratch { width: 6%; }
+th.quantity, th.total { width: 7%; }
+th.links { width: 13%; }
 .entry > * { border-top: 1px solid #202737; }
 .entry { cursor: pointer; }
 .entry:hover { background: #111823; }
@@ -146,7 +147,8 @@ th.links { width: 15%; }
 .row.open .toggle { transform: rotate(45deg); }
 .song-text { overflow-wrap: anywhere; }
 .song-text span { color: #aac9f2; white-space: nowrap; }
-.artist, .bpm, .notes, .scr, .val { color: #c5d2e5; }
+.artist, .subartist, .bpm, .notes, .scr, .val { color: #c5d2e5; }
+.artist, .subartist { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
 .grab { white-space: nowrap; }
 .grab a { display: inline-block; padding: 6px; }
 .original { color: #b0bfd3; }
@@ -195,7 +197,7 @@ h3 { font-size: 13px; margin: 12px 0 4px; }
   .actions { gap: 5px; }
   .actions > * { padding-inline: 8px; }
   th.links { width: 132px; }
-  th.credit { width: 12%; }
+  th.subcredit { width: 126px; }
   .toolbar { margin-top: 10px; }
   #query { width: min(260px, 30vw); }
 }
@@ -219,6 +221,7 @@ h3 { font-size: 13px; margin: 12px 0 4px; }
     grid-template-areas:
       "lv track track track grab"
       "lv artist artist artist grab"
+      "lv subartist subartist subartist grab"
       "lv bpm notes scr grab";
     border-radius: 7px;
     gap: 3px 4px;
@@ -228,7 +231,16 @@ h3 { font-size: 13px; margin: 12px 0 4px; }
   .track { grid-area: track; }
   .song { padding: 0; gap: 0; font-size: 13px; }
   .toggle { display: none; }
-  .artist { grid-area: artist; font-size: 12px; color: #a9b8cf; }
+  .artist { grid-area: artist; }
+  .subartist { grid-area: subartist; }
+  .artist, .subartist {
+    font-size: 12px;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-content: start;
+    color: #c5d2e5;
+  }
+  .artist::before, .subartist::before { content: attr(data-label); color: var(--dim); }
   .bpm, .notes, .scr { font-size: 11.5px; color: #a9b8cf; white-space: nowrap; }
   .bpm { grid-area: bpm; }
   .bpm::before { content: "BPM "; }
@@ -245,7 +257,7 @@ h3 { font-size: 13px; margin: 12px 0 4px; }
   #date { margin: 0; }
 }
 @media (max-width: 540px) {
-  .actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr auto; }
   .actions > * { min-width: 0; text-align: center; }
   .entry { padding: 8px; grid-template-columns: 33px auto auto minmax(0,1fr) 56px; gap: 4px; }
   .grab { flex-direction: column-reverse; align-items: flex-end; gap: 0; justify-content: center; }

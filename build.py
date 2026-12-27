@@ -23,7 +23,7 @@ def parse(raw):
     doc = raw.decode('cp932')
     assert doc.encode('cp932') == raw
     fields = dict(re.findall(r'^#([A-Z]+)[ \t]+([^\r\n]+)', doc, re.M))
-    assert fields['PLAYER'] == '1' and fields['SUBARTIST'] == 'obj.AI発狂研究所'
+    assert fields['PLAYER'] == '1' and fields['ARTIST'].strip() and fields['SUBARTIST'].strip()
     assert not re.search(r'(?im)^#(?:IF|RANDOM|LNOBJ|STOP|BPM\w\w|[0-9]{3}(?:03|08|09|[25-9]\w):)',doc)
     assert not re.search(r'(?i)(?:https?://|[a-z]:\\|@|[.][.][/\\])',doc)
     bpm = int(fields['BPM'])
@@ -43,7 +43,7 @@ def parse(raw):
     title = fields['TITLE']
     song,subtitle = re.fullmatch(r'(.+) \[([^\]]+)\]',title).groups()
     return dict(title=title, song=song, diff=subtitle, artist=fields['ARTIST'],
-                charter=fields['SUBARTIST'], bpm=bpm, notes=len(events), scratch=count['16'],
+                subartist=fields['SUBARTIST'], bpm=bpm, notes=len(events), scratch=count['16'],
                 genre=fields['GENRE'], playlevel=fields['PLAYLEVEL'], difficulty=fields['DIFFICULTY'],
                 rank=int(fields['RANK']), total=float(fields['TOTAL']))
 
@@ -77,6 +77,7 @@ def generate():
             level = item['level']
             assert re.fullmatch(r'0|[1-9]\d*', level)
             entry = dict(level=level, title=fields['title'], artist=fields['artist'],
+                         subartist=fields['subartist'],
                          md5=item['md5'], sha256=hashlib.sha256(raw).hexdigest(),
                          org_md5=item['org_md5'], url=item['url'], url_diff=base+link,
                          name_diff='['+fields['diff']+']', mode='beat-7k',
