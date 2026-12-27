@@ -17,7 +17,7 @@ Add `https://keiz2924.github.io/ai-bms-lab/` to your BMS player's difficulty tab
 | Λ11 | その斯くも美しき紅に · 天音 | [緋の綾](https://keiz2924.github.io/ai-bms-lab/downloads/kourou_HiNoAya.bme) |
 | Λ12 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner.bme) |
 
-The AI BMS Lab website uses English controls. The imported table keeps the name **AI発狂研究所**. Each row shows the complete `#ARTIST` and `#SUBARTIST` credits from the chart. You can search either field.
+The AI BMS Lab website uses English controls. The imported table keeps the name **AI発狂研究所**. The **Artist / Subartist** column shows both credits in full. Search for either name or the complete credit line. The table data preserves `artist` and `subartist` separately.
 
 Λ is the level assigned in this table. Select a chart title to see the original `#PLAYLEVEL`, `#DIFFICULTY`, `#RANK`, genre, filename and MD5. The note count includes scratches. The downloadable files keep their original bytes.
 

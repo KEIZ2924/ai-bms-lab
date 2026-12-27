@@ -17,7 +17,7 @@
 | Λ11 | その斯くも美しき紅に · 天音 | [緋の綾](https://keiz2924.github.io/ai-bms-lab/downloads/kourou_HiNoAya.bme) |
 | Λ12 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner.bme) |
 
-AI BMS Lab 网页使用英文界面，导入客户端的表名保留 **AI発狂研究所**。每行完整显示谱面的 `#ARTIST` 和 `#SUBARTIST` 署名，两项均可搜索。
+AI BMS Lab 网页使用英文界面，导入客户端的表名保留 **AI発狂研究所**。**Artist / Subartist** 一列完整显示两项署名。可搜索其中任一名字或整行署名。表数据中分别保留 `artist` 和 `subartist` 两个字段。
 
 Λ 表示本表收录等级。点击曲名可查看原文件的 `#PLAYLEVEL`、`#DIFFICULTY`、`#RANK`、曲风、文件名和 MD5。物量包含皿。下载文件与发布原件逐字节一致。
 

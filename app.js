@@ -4,6 +4,7 @@ const table = window.TABLE;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const normalized = str => str.normalize("NFKC").toLowerCase().trim();
+const credits = chart => chart.artist + " / " + chart.subartist;
 const opened = new Set();
 const levels = [...new Set(table.charts.map(c => c.level))];
 let key = "level", direction = 1, selected = "", timer;
@@ -20,8 +21,7 @@ function makeRow(c) {
           <span lang="ja" class="song-text">${esc(c.song)} <span>[${esc(c.diff)}]</span></span>
         </button>
       </th>
-      <td class="artist" data-label="Artist">${esc(c.artist)}</td>
-      <td class="subartist" data-label="Subartist">${esc(c.subartist)}</td>
+      <td class="credits">${esc(credits(c))}</td>
       <td class="bpm">${c.bpm}</td>
       <td class="notes" data-label="Notes">${c.notes.toLocaleString("en-US")}</td>
       <td class="scr" data-label="SCR">${c.scratch}</td>
@@ -32,7 +32,7 @@ function makeRow(c) {
       </td>
     </tr>
     <tr class="details" id="info-${c.md5}" ${open?"":"hidden"}>
-      <td colspan="9">
+      <td colspan="8">
         <div class="stats">
           <span>Genre <b>${esc(c.genre)}</b></span>
           <span>RANK <b>${c.rank}</b></span><span>PLAYLEVEL <b>${esc(c.playlevel)}</b></span>
@@ -48,8 +48,13 @@ function makeRow(c) {
 function render() {
   const term = normalized($("query").value);
   const rows = table.charts.filter(c => (!selected || c.level === selected) &&
-    normalized([c.title,c.artist,c.subartist,c.genre,c.file,c.md5,table.symbol+c.level].join(" ")).includes(term));
-  rows.sort((a,b) => direction * (["song","artist","subartist"].includes(key) ? a[key].localeCompare(b[key],"ja") : Number(a[key])-Number(b[key])));
+    normalized([c.title,credits(c),c.genre,c.file,c.md5,table.symbol+c.level].join(" ")).includes(term));
+  const compare = (a,b) => {
+    if (key === "artist") return credits(a).localeCompare(credits(b),"ja");
+    if (key === "song") return a.song.localeCompare(b.song,"ja");
+    return Number(a[key])-Number(b[key]);
+  };
+  rows.sort((a,b) => direction * compare(a,b));
   $("count").textContent = rows.length+" / "+table.charts.length+" charts";
   $("empty").hidden = rows.length !== 0;
   for (const group of Array.from($("rows").tBodies)) group.remove();
@@ -59,7 +64,6 @@ function render() {
   }
   for (const button of $("levels").children) button.setAttribute("aria-pressed",String(selected===button.dataset.level));
 }
-
 
 function notify(message) {
   clearTimeout(timer);

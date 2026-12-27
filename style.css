@@ -115,8 +115,7 @@ thead button::after {
 th[aria-sort="ascending"] button::after { transform: rotate(180deg); visibility: visible; }
 th[aria-sort="descending"] button::after { visibility: visible; }
 th.level { width: 6%; }
-th.credit { width: 10%; }
-th.subcredit { width: 15%; }
+th.credit { width: 23%; }
 th.tempo, th.scratch { width: 6%; }
 th.quantity, th.total { width: 7%; }
 th.links { width: 13%; }
@@ -147,8 +146,8 @@ th.links { width: 13%; }
 .row.open .toggle { transform: rotate(45deg); }
 .song-text { overflow-wrap: anywhere; }
 .song-text span { color: #aac9f2; white-space: nowrap; }
-.artist, .subartist, .bpm, .notes, .scr, .val { color: #c5d2e5; }
-.artist, .subartist { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.credits, .bpm, .notes, .scr, .val { color: #c5d2e5; }
+.credits { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
 .grab { white-space: nowrap; }
 .grab a { display: inline-block; padding: 6px; }
 .original { color: #b0bfd3; }
@@ -197,7 +196,7 @@ h3 { font-size: 13px; margin: 12px 0 4px; }
   .actions { gap: 5px; }
   .actions > * { padding-inline: 8px; }
   th.links { width: 132px; }
-  th.subcredit { width: 126px; }
+  th.credit { width: 175px; }
   .toolbar { margin-top: 10px; }
   #query { width: min(260px, 30vw); }
 }
@@ -220,8 +219,7 @@ h3 { font-size: 13px; margin: 12px 0 4px; }
     grid-template-columns: 34px auto auto minmax(0,1fr) auto;
     grid-template-areas:
       "lv track track track grab"
-      "lv artist artist artist grab"
-      "lv subartist subartist subartist grab"
+      "lv credits credits credits grab"
       "lv bpm notes scr grab";
     border-radius: 7px;
     gap: 3px 4px;
@@ -231,16 +229,7 @@ h3 { font-size: 13px; margin: 12px 0 4px; }
   .track { grid-area: track; }
   .song { padding: 0; gap: 0; font-size: 13px; }
   .toggle { display: none; }
-  .artist { grid-area: artist; }
-  .subartist { grid-area: subartist; }
-  .artist, .subartist {
-    font-size: 12px;
-    display: grid;
-    grid-template-columns: 56px minmax(0, 1fr);
-    align-content: start;
-    color: #c5d2e5;
-  }
-  .artist::before, .subartist::before { content: attr(data-label); color: var(--dim); }
+  .credits { grid-area: credits; font-size: 12px; }
   .bpm, .notes, .scr { font-size: 11.5px; color: #a9b8cf; white-space: nowrap; }
   .bpm { grid-area: bpm; }
   .bpm::before { content: "BPM "; }
