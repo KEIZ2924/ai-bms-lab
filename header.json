@@ -1,0 +1,13 @@
+{
+  "name": "AI発狂研究所",
+  "symbol": "Λ",
+  "tag": "Λ",
+  "data_url": "data.json",
+  "mode": "beat-7k",
+  "level_order": [
+    "9",
+    "10",
+    "11",
+    "12"
+  ]
+}
