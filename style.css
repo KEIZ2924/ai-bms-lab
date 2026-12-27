@@ -22,6 +22,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 h1, h2, h3, p { margin: 0; }
+:lang(ja) { font-family: "Segoe UI", "Yu Gothic UI", Meiryo, "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", sans-serif; }
 button, input, .bundle {
   padding: 0 10px;
   height: 34px;

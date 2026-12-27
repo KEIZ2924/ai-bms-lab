@@ -85,7 +85,8 @@ def generate():
     config = json.loads((ROOT/'site.json').read_text('utf8'))
     symbol = config['symbol']
     for encoding in ('shift_jis','cp932'):
-        assert symbol.encode(encoding).decode(encoding) == symbol
+        for label in (config['name'],symbol):
+            assert label.encode(encoding).decode(encoding) == label
     base = config['origin']
     assert re.fullmatch(r'https://[a-z0-9.-]+/(?:[a-z0-9._-]+/)*',base)
     assert urlsplit(base).hostname
@@ -130,6 +131,9 @@ def generate():
     website = dict(**config,charts=web)
     if '--check' in sys.argv:
         check_density(web)
+        markup=(ROOT/'index.html').read_text('utf8')
+        assert f'<h1 lang="ja">{config["name"]}</h1>' in markup
+        assert f'<title lang="ja">{config["name"]} · {symbol} 7K Difficulty Table</title>' in markup
     return {'data.json':encode(public), 'header.json':encode(header),
             'charts.js':b'window.TABLE = '+encode(website).rstrip()+b';\n',
             'AI-BMS-Lab-7K.zip':bundle.getvalue()}

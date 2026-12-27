@@ -27,7 +27,7 @@ function makeRow(c) {
     <tr class="entry">
       <td class="lv">${esc(table.symbol+c.level)}</td>
       <th scope="row" class="track">${toggle}</th>
-      <td class="credits">${esc(credits(c))}</td>
+      <td lang="ja" class="credits">${esc(credits(c))}</td>
       <td class="grab">
         <div class="file-actions">
           <a class="original" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open song page · ${esc(c.song)}" title="Open song page">${icon("external")}Song</a>

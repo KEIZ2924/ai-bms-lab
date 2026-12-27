@@ -1,4 +1,4 @@
-# KEIZのAI发狂bms研究所 · Λ 7K
+# KEIZのAI発狂bms研究所 · Λ 7K
 
 [English](README.md) · [浏览难易度表](https://keiz2924.github.io/ai-bms-lab/) · [打包下载 11 张差分](https://keiz2924.github.io/ai-bms-lab/AI-BMS-Lab-7K.zip)
 
@@ -28,7 +28,7 @@
 
 **《ユリアの歌》** 收录的是兼容版 `julia_delayuta.bme`，使用原版 EX 的音源。**《クレオメ》** 的原谱和差分均引用 `_BGA.wmv`。如果曲包仅有 `_BGA.mp4`，视频能否播放取决于客户端是否支持按同名文件匹配。
 
-网页与 UTF-8 表头均使用 **KEIZのAI发狂bms研究所**，操作界面为英文。若客户端将表名转为 CP932，「发」可能被替换。符号 Λ 仍兼容 Shift_JIS。**Artist** 一列完整显示两项署名。可搜索其中任一名字或整行署名。表数据中分别保留 `artist` 和 `subartist` 两个字段。
+网页与 UTF-8 表头均使用 **KEIZのAI発狂bms研究所**，操作界面为英文。表名和符号 Λ 均可无损转换为 Shift_JIS 和 CP932。站点的表名、曲名及署名使用日文字形。**Artist** 一列完整显示两项署名。可搜索其中任一名字或整行署名。表数据中分别保留 `artist` 和 `subartist` 两个字段。
 
 Λ 表示本表收录等级。物量包含皿。**《翼》** 的 BPM 为 72–144，沿用原有艺术家署名，未补写差分作者。页面默认缩放至 150%。点击 **Song** 打开原曲页面，点击 **Chart** 下载单张差分。也可以在搜索框粘贴 MD5 查找谱面。
 
