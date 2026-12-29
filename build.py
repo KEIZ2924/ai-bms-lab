@@ -49,11 +49,18 @@ def parse(raw):
     count = Counter(lane for _,_,lane in events)
     assert all(count[k] for k in LANES)
     title = ' '.join(part.strip() for part in (fields['TITLE'],fields.get('SUBTITLE','')) if part.strip())
-    song,subtitle = re.fullmatch(r'(.+) \[([^\]]+)\]',title).groups()
+    title_suffix = re.fullmatch(r'(.+) \[([^\]]+)\]', title)
+    genre = fields['GENRE']
+    if title_suffix:
+        song, subtitle = title_suffix.groups()
+    else:
+        genre_suffix = re.fullmatch(r'.+ -([^-].*?)-', genre)
+        assert genre_suffix, f'No chart label in title or genre: {title}'
+        song, subtitle = title, genre_suffix[1]
     tempo_range = {'bpmRange': f'{min(tempos)}–{max(tempos)}'} if len(tempos)>1 else {}
     return dict(title=title, song=song, diff=subtitle, artist=fields['ARTIST'],
                 subartist=fields.get('SUBARTIST',''), bpm=bpm, notes=len(events), scratch=count['16'],
-                genre=fields['GENRE'], playlevel=fields['PLAYLEVEL'], difficulty=fields['DIFFICULTY'],
+                genre=genre, playlevel=fields['PLAYLEVEL'], difficulty=fields['DIFFICULTY'],
                 rank=int(fields['RANK']), total=float(fields['TOTAL']), **tempo_range)
 
 
@@ -128,11 +135,12 @@ def generate():
                 metadata['download'] = path.name
             level = item['level']
             assert re.fullmatch(r'0|[1-9]\d*', level)
+            marker = ('-{}-' if fields['title'] == fields['song'] else '[{}]').format(fields['diff'])
             entry = dict(level=level, title=fields['title'], artist=fields['artist'],
-                         subartist=fields['subartist'],
+                         subartist=fields['subartist'], genre=fields['genre'],
                          md5=item['md5'], sha256=hashlib.sha256(raw).hexdigest(),
                          org_md5=item['org_md5'], url=item['url'], url_diff=base+link,
-                         name_diff='['+fields['diff']+']', mode='beat-7k',
+                         name_diff=marker, mode='beat-7k',
                          note=fields['notes'],
                          judge=fields['rank'], total=fields['total'])
             public.append(entry)

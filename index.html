@@ -8,11 +8,11 @@
   <meta name="description" content="Browse the KEIZのAI発狂BMS研究所 7K difficulty table and download individual charts or the full ZIP.">
   <title lang="ja">KEIZのAI発狂BMS研究所 · Λ 7K Difficulty Table</title>
   <link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=8">
-  <script defer src="charts.js?v=9"></script>
-  <script defer src="density.js?v=7"></script>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script defer src="charts.js?v=10"></script>
+  <script defer src="density.js?v=8"></script>
   <script defer src="density-view.js?v=7"></script>
-  <script defer src="app.js?v=8"></script>
+  <script defer src="app.js?v=9"></script>
 </head>
 <body>
   <header class="top">
@@ -32,7 +32,7 @@
   </header>
   <main>
     <div class="toolbar">
-      <input id="query" type="search" autocomplete="off" aria-label="Search by title, chart, artist, subartist or MD5" placeholder="Title, chart, artist, subartist or MD5">
+      <input id="query" type="search" autocomplete="off" aria-label="Search by title, chart, artist, subartist, genre or MD5" placeholder="Title, artist, genre or MD5">
       <div id="levels" role="group" aria-label="Filter by level"></div>
       <button id="reset" class="quiet">Reset</button>
       <span id="count" aria-live="polite"></span>
@@ -44,6 +44,7 @@
             <th scope="col" class="level"><button data-sort="level">Level</button></th>
             <th scope="col" class="title"><button data-sort="song">Title</button></th>
             <th scope="col" class="credit"><button data-sort="artist">Artist</button></th>
+            <th scope="col" class="genre"><button data-sort="genre">Genre</button></th>
             <th scope="col" class="links">Links</th>
           </tr>
         </thead>

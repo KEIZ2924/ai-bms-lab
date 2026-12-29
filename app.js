@@ -17,10 +17,14 @@ const icons = {
 const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';
 
 function makeRow(c) {
-  const label = esc(table.symbol + c.level + " " + c.title);
+  const inGenre = c.title === c.song;
+  const marker = inGenre ? "-" + c.diff + "-" : "[" + c.diff + "]";
+  const label = esc(table.symbol + c.level + " " + c.title + (inGenre ? " " + marker : ""));
   const download = esc(c.download || c.file);
   const action = c.download ? "Download chart and extra audio" : "Download chart";
-  const title = `<span lang="ja" class="song-text">${esc(c.song)} <span>[${esc(c.diff)}]</span></span>`;
+  const suffix = ' <span class="variant">' + esc(marker) + '</span>';
+  const title = '<span lang="ja" class="song-text">' + esc(c.song) + (inGenre ? "" : suffix) + '</span>';
+  const genre = inGenre ? esc(c.genre.slice(0, -marker.length - 1)) + suffix : esc(c.genre);
   const toggle = window.densityView?.has(c.md5) ?
     `<button class="density-toggle" type="button" data-chart="${c.md5}" aria-label="Density · ${label}" aria-controls="density-${c.md5}" aria-expanded="false">
        ${icon("density")}${title}
@@ -30,6 +34,7 @@ function makeRow(c) {
       <td class="lv">${esc(table.symbol+c.level)}</td>
       <th scope="row" class="track">${toggle}</th>
       <td lang="ja" class="credits">${esc(credits(c))}</td>
+      <td lang="ja" class="genre-name">${genre}</td>
       <td class="grab">
         <div class="file-actions">
           <a class="original" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open song page · ${esc(c.song)}" title="Open song page">${icon("external")}Song</a>
@@ -38,7 +43,7 @@ function makeRow(c) {
       </td>
     </tr>
     <tr id="density-${c.md5}" class="density-row" hidden>
-      <td colspan="4"></td>
+      <td colspan="5"></td>
     </tr>
   </tbody>`;
 }
@@ -68,6 +73,7 @@ function render() {
     normalized([c.title,credits(c),c.genre,c.file,c.md5,table.symbol+c.level].join(" ")).includes(term));
   const compare = (a,b) => {
     if (key === "artist") return credits(a).localeCompare(credits(b),"ja");
+    if (key === "genre") return a.genre.localeCompare(b.genre,"ja");
     if (key === "song") return a.song.localeCompare(b.song,"ja");
     return Number(a[key])-Number(b[key]);
   };
