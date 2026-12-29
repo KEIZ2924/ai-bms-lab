@@ -3,7 +3,8 @@ from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 from urllib.parse import quote, urlsplit
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from zipfile import ZipFile
+
 import hashlib
 import io
 import json
@@ -11,6 +12,8 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from audio_packages import archive_prefix, download_path, kit_name, read_kit, write_member
 FILES = ROOT / 'downloads'
 LANES = ('16', '11', '12', '13', '14', '15', '18', '19')
 
@@ -93,6 +96,13 @@ def generate():
     source = json.loads((ROOT/'catalog.json').read_text('utf8'))
     assert {f.name for f in FILES.iterdir()} == {r['file'] for r in source}
     assert len(set(r['md5'] for r in source)) == len(source) == len(set(r['file'] for r in source))
+    packages = ROOT / 'packages'
+    expected = [kit_name(r) for r in source if 'extra_audio' in r]
+    assert len(expected) == len({name.casefold() for name in expected})
+    assert not packages.is_symlink() and packages.resolve().parent == ROOT
+    actual = {p.name for p in packages.iterdir()} if packages.exists() else set()
+    assert actual == set(expected), 'Missing or stale audio packages'
+    assert not ({archive_prefix(r)[:-1].casefold() for r in source} & {r['file'].casefold() for r in source})
     public, web = [], []
     bundle = io.BytesIO()
     with ZipFile(bundle, 'w') as pack:
@@ -101,13 +111,21 @@ def generate():
             assert Path(fname).name == fname and Path(fname).suffix.lower() in ('.bms', '.bme')
             assert not re.search(r'[\x00-\x1f<>:"/\\|?*]', fname)
             assert not (FILES/fname).is_symlink()
-            link = 'downloads/' + quote(fname, safe='')
+            link = quote(download_path(item), safe='/')
             raw = (FILES/fname).read_bytes()
             assert hashlib.md5(raw).hexdigest() == item['md5']
             assert re.fullmatch('[a-f0-9]{32}',item['org_md5'])
             assert item['url'].startswith('https://')
             fields = parse(raw)
-            assert set(item) == {'level', 'file', 'md5', 'org_md5', 'url'}
+            metadata = {key: value for key, value in item.items() if key != 'extra_audio'}
+            assert set(metadata) == {'level', 'file', 'md5', 'org_md5', 'url'}
+            prefix = archive_prefix(item)
+            audio = {}
+            if prefix:
+                path = packages / kit_name(item)
+                assert not path.is_symlink() and path.is_file()
+                audio = read_kit(item, raw, path.read_bytes())
+                metadata['download'] = path.name
             level = item['level']
             assert re.fullmatch(r'0|[1-9]\d*', level)
             entry = dict(level=level, title=fields['title'], artist=fields['artist'],
@@ -118,11 +136,10 @@ def generate():
                          note=fields['notes'],
                          judge=fields['rank'], total=fields['total'])
             public.append(entry)
-            web.append(dict(**fields, **item, link=link))
-            record = ZipInfo(fname, (2026,1,1,0,0,0))
-            record.compress_type = ZIP_DEFLATED
-            record.create_system = 0
-            pack.writestr(record,raw)
+            web.append(dict(**fields, **metadata, link=link))
+            write_member(pack, prefix + fname, raw)
+            for name in sorted(audio):
+                write_member(pack, prefix + name, audio[name])
     for data in (web, public):
         data.sort(key=lambda x:(int(x['level']),x['title']))
     order = sorted({c['level'] for c in public}, key=int)

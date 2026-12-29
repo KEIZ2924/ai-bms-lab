@@ -10,6 +10,8 @@
 2. 下载单张差分，或解压合集 ZIP。ZIP 内含 9 个 `.bme` 和 2 个 `.bms` 文件，原曲包需要另行安装。
 3. 将差分与对应的原谱放进同一文件夹，重新扫描曲库。两个 Bit Runner 版本共用一个原曲文件夹。
 
+**Chart** 提供单张差分。若按钮显示 **ZIP**，请将压缩包内的谱面和追加音源一起解压到原曲目录。合集会把这类差分与音源放在同名子文件夹里，请复制其中的文件。遇到同名但内容不同的文件，请先核对曲包版本。
+
 | 等级 | 曲名 · 作者 | 差分 |
 | --- | --- | --- |
 | Λ8 | 透明すぎた僕らの夏は。 · Setca. feat. 音崎リタ mov:tolz | [陽炎](https://keiz2924.github.io/ai-bms-lab/downloads/Toumei_Kagerou.bme) |
@@ -37,6 +39,8 @@
 ## 维护难易度表
 
 文件名以曲库中的定稿为准，保留大小写、空格和方括号。特殊字符只在网址中编码，单张下载和 ZIP 内的文件名都与曲库一致。
+
+仅在确认需要分发追加音源时，给收录项添加 `extra_audio`，用原文件名对应小写 SHA-256。保留 `downloads/` 中的原始差分。用 [make_kit](audio_packages.py) 生成 `packages/<差分文件主名>.zip`，只包含差分和清单中实际触发的同目录 WAV 或 OGG。构建时核对文件、哈希和内容。表中 `url_diff` 指向这个 ZIP，MD5 与 SHA-256 仍指向差分本身。运行 `python -B test_audio_packages.py` 检查下载结构。
 
 首页指向 [header.json](header.json)，表头再指向 [data.json](data.json)。每条记录的 `md5` 与 `sha256` 标识发布的差分，`org_md5` 标识对应原曲包中的参考原谱，`url_diff` 是差分直链。
 

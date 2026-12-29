@@ -18,6 +18,8 @@ const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" st
 
 function makeRow(c) {
   const label = esc(table.symbol + c.level + " " + c.title);
+  const download = esc(c.download || c.file);
+  const action = c.download ? "Download chart and extra audio" : "Download chart";
   const title = `<span lang="ja" class="song-text">${esc(c.song)} <span>[${esc(c.diff)}]</span></span>`;
   const toggle = window.densityView?.has(c.md5) ?
     `<button class="density-toggle" type="button" data-chart="${c.md5}" aria-label="Density · ${label}" aria-controls="density-${c.md5}" aria-expanded="false">
@@ -31,7 +33,7 @@ function makeRow(c) {
       <td class="grab">
         <div class="file-actions">
           <a class="original" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open song page · ${esc(c.song)}" title="Open song page">${icon("external")}Song</a>
-          <a class="get" href="${esc(c.link)}" download="${esc(c.file)}" aria-label="Download chart · ${label}" title="${esc(c.file)}">${icon("download")}Chart</a>
+          <a class="get" href="${esc(c.link)}" download="${download}" aria-label="${action} · ${label}" title="${download}">${icon("download")}${c.download ? "ZIP" : "Chart"}</a>
         </div>
       </td>
     </tr>

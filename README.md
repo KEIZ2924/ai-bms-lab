@@ -10,6 +10,8 @@ Add `https://keiz2924.github.io/ai-bms-lab/` to your BMS player's difficulty tab
 2. Download a single chart or extract the collection ZIP. The ZIP contains nine `.bme` and two `.bms` files. Install the original song packages separately.
 3. Put each chart next to its original BMS file and rescan your library. Both Bit Runner versions belong in the same folder.
 
+**Chart** downloads a standalone chart. If the button reads **ZIP**, extract both the chart and the included sounds into the original song folder. In the full collection these files share a subfolder named after the chart. Copy its contents together. Check the song version if a file of the same name has different contents.
+
 | Level | Song · Artist | Chart |
 | --- | --- | --- |
 | Λ8 | 透明すぎた僕らの夏は。 · Setca. feat. 音崎リタ mov:tolz | [陽炎](https://keiz2924.github.io/ai-bms-lab/downloads/Toumei_Kagerou.bme) |
@@ -37,6 +39,8 @@ Select a title to open its PatternScope density graph. Select it again to collap
 ## Maintain the table
 
 Use the installed filename exactly, including its case, spaces and brackets. The site encodes special characters in URLs only. Both the individual download and the ZIP keep the installed name.
+
+For approved supplemental sounds only, add an `extra_audio` mapping from exact filenames to lowercase SHA-256 hashes. Keep the raw chart in `downloads/`. Use [make_kit](audio_packages.py) to create `packages/<chart stem>.zip` with the chart and only the listed, triggered WAV or OGG files next to it. The build checks membership, hashes and contents. The table links `url_diff` to this ZIP and keeps MD5 and SHA-256 tied to the raw chart. Run `python -B test_audio_packages.py` to check the download layout.
 
 The page points to [header.json](header.json), which points to [data.json](data.json). Each entry identifies the distributed chart by `md5` and `sha256`, a reference chart in the matching original release by `org_md5`, and the direct chart download by `url_diff`.
 
