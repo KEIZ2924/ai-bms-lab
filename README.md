@@ -36,6 +36,8 @@ The website and the UTF-8 table header use **KEIZのAI発狂BMS研究所**. Cont
 
 **Genre** follows **Artist** and displays the full `#GENRE` field. Search by genre or select the header to sort. The two ice valley charts have the same title. Look for `-32another-` and `-32maniac-` in the Genre column. On mobile the genre appears below the credits.
 
+**Updated** shows when each chart file was first published here or last replaced. Select the column header once for newest first and again for oldest first. Search for a date such as `2026-12-29`. On phones the date appears below the genre. **Table updated** in the footer refers to the collection as a whole.
+
 Λ indicates the table level. Notes include scratches. **翼** has a tempo range of 72–144 BPM and retains its original artist credit without an added chart author. The page opens at 150% scale. **Song** opens the source page and **Chart** downloads the chart. Paste an MD5 into the search box to find a chart.
 
 Select a title to open its PatternScope density graph. Select it again to collapse it. Gray columns show the keys and red segments show the scratch count for each second. The green line marks the main tempo. The colored strip below the bars groups adjacent sections of the same pattern family. Drag the frame to move the selection or drag either edge to resize it. The initial selection covers the last 20 measures. Hover, tap or use the arrow keys to inspect a time. The previews work without a local service.
@@ -48,13 +50,15 @@ For approved supplemental sounds only, add an `extra_audio` mapping from exact f
 
 The page points to [header.json](header.json), which points to [data.json](data.json). Each entry identifies the distributed chart by `md5` and `sha256`, a reference chart in the matching original release by `org_md5`, and the direct chart download by `url_diff`. The `genre` field preserves the chart’s genre. `name_diff` uses the bracketed title label or, when absent, the hyphenated label at the end of the genre.
 
-For an approved release, place the unchanged chart in `downloads/`. Record the table level, filename, chart MD5, reference MD5 and song page in [catalog.json](catalog.json), then update the date in [site.json](site.json). Run the following with the Python 3.11+ standard library. The builder reads 7K tap charts with a fixed BPM or direct hexadecimal tempo changes on channel `03`. It combines `#TITLE` with an optional `#SUBTITLE` and accepts charts without `#SUBARTIST`. Extend the parser before adding other formats.
+For an approved release, place the unchanged chart in `downloads/`. Record the table level, filename, chart MD5, reference MD5, song page and chart `updated` date (`YYYY-MM-DD`) in [catalog.json](catalog.json), then update the date in [site.json](site.json). Run the following with the Python 3.11+ standard library. The builder reads 7K tap charts with a fixed BPM or direct hexadecimal tempo changes on channel `03`. It combines `#TITLE` with an optional `#SUBTITLE` and accepts charts without `#SUBARTIST`. Extend the parser before adding other formats.
 
 ```sh
 python build.py
 python build.py --check
 python -B test_chart_labels.py
 ```
+
+Set `updated` when adding or replacing a chart. Preserve it through file renames, level adjustments, layout changes and ZIP rebuilds. The build requires a valid calendar date no later than the table date. Each date goes into `charts.js` only. The player’s `data.json` stays unchanged.
 
 Refresh [density.js](density.js) from the BmsInfo preview of PatternScope when the approved files change. Each chart MD5 identifies the one-second key and scratch counts, section labels, tempo segments, default selection and burst intervals. The check compares the chart set, total note count and scratch count with the downloaded files.
 

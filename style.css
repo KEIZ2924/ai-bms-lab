@@ -117,8 +117,9 @@ thead button::after {
 th[aria-sort="ascending"] button::after { transform: rotate(180deg); visibility: visible; }
 th[aria-sort="descending"] button::after { visibility: visible; }
 th.level { width: 68px; }
-th.credit { width: 30%; }
-th.genre { width: 20%; }
+th.credit { width: 27%; }
+th.genre { width: 18%; }
+th.updated { width: 88px; }
 th.links { width: 170px; }
 thead :is(.title, .credit, .genre) button { text-align: left; padding-left: 12px; }
 thead .title button { padding-left: 32px; }
@@ -154,6 +155,7 @@ thead :is(.title, .credit, .genre) button::after { position: static; display: in
   padding: 7px 12px;
 }
 .genre-name { color: #b0bfd3; font-size: 12px; }
+.chart-date { color: var(--dim); font-size: 11.5px; white-space: nowrap; padding-inline: 4px; }
 .grab { padding: 6px 9px; }
 .file-actions { display: flex; gap: 6px; justify-content: center; }
 .file-actions a {
@@ -239,8 +241,11 @@ h3 { font-size: 13px; margin: 12px 0 4px; }
   .actions { gap: 5px; }
   .actions > * { padding-inline: 8px; }
   th.level { width: 57px; }
-  th.credit { width: 29%; }
-  th.genre { width: 19%; }
+  th.credit { width: 24%; }
+  th.genre { width: 17%; }
+  th.links { width: 156px; }
+  .entry .grab { padding-inline: 4px; }
+  .song-text .variant { display: inline-block; max-width: 100%; white-space: normal; vertical-align: top; }
   .toolbar { margin-top: 10px; }
   #query { width: min(260px, 30%); }
 }
@@ -254,13 +259,16 @@ h3 { font-size: 13px; margin: 12px 0 4px; }
   #levels button { padding-inline: 7px; }
   #count { text-align: right; }
   th.level { width: 48px; }
-  th.credit { width: 28%; }
+  th.credit { width: 22%; }
+  th.genre { width: 16%; }
+  th.updated { width: 80px; }
   th.links { width: 144px; }
   .entry .grab { padding-inline: 5px; }
   .file-actions a { width: 63px; gap: 4px; }
   .credits, .genre-name { padding-inline: 8px; }
   thead :is(.credit, .genre) button { padding-left: 8px; }
-  .song-text .variant { white-space: normal; }
+  .track { padding-inline: 6px; }
+  thead .title button { padding-left: 28px; }
 }
 @media (max-width: 960px) {
   .sheet { border: 0; }
@@ -276,7 +284,7 @@ h3 { font-size: 13px; margin: 12px 0 4px; }
     padding: 9px;
     display: grid;
     grid-template-columns: 32px minmax(0,1fr) auto;
-    grid-template-areas: "lv track grab" "lv credits grab" "lv genre grab";
+    grid-template-areas: "lv track grab" "lv credits grab" "lv genre grab" "lv updated grab";
     border-radius: 7px;
     gap: 4px 7px;
   }
@@ -286,7 +294,10 @@ h3 { font-size: 13px; margin: 12px 0 4px; }
   .density-toggle { padding: 0; gap: 5px; }
   .credits { grid-area: credits; font-size: 12px; }
   .genre-name { grid-area: genre; color: var(--dim); font-size: 11.5px; }
-  .genre-name::before { content: "Genre"; margin-right: 7px; color: #8698b2; font-size: 11px; }
+  .chart-date { grid-area: updated; }
+  .genre-name::before, .chart-date::before { display: inline-block; width: 50px; color: #95a5bd; font-size: 11px; }
+  .genre-name::before { content: "Genre"; }
+  .chart-date::before { content: "Updated"; }
   .entry .grab { grid-area: grab; align-self: center; padding: 0; }
   .density-row td { height: auto; padding: 9px; border-radius: 0 0 7px 7px; }
 }
@@ -296,7 +307,7 @@ h3 { font-size: 13px; margin: 12px 0 4px; }
 @media (max-width: 640px) {
   .entry {
     grid-template-columns: 30px minmax(0,1fr);
-    grid-template-areas: "lv track" "credits credits" "genre genre" "grab grab";
+    grid-template-areas: "lv track" "credits credits" "genre genre" "updated updated" "grab grab";
     gap: 6px 4px;
   }
   .variant { white-space: normal; }

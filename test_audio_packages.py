@@ -61,7 +61,7 @@ class PackageTests(unittest.TestCase):
             catalog = []
             for i in range(3):
                 raw = self.raw.replace(b'[A]', f'[{i}]'.encode())
-                item = dict(self.item, file=f'Study [{i}].bms', md5=md5(raw).hexdigest())
+                item = dict(self.item, updated=f'2026-12-2{i}', file=f'Study [{i}].bms', md5=md5(raw).hexdigest())
                 (root/'downloads'/item['file']).write_bytes(raw)
                 if i:
                     sound = {'Extra.ogg': bytes([i])}
@@ -84,6 +84,8 @@ class PackageTests(unittest.TestCase):
             with ZipFile(BytesIO(result['AI-BMS-Lab-7K.zip'])) as all_files:
                 self.assertEqual(len(all_files.namelist()), 5)
                 for i, (item, row, view) in enumerate(zip(catalog, rows, web)):
+                    self.assertEqual(view['updated'], item['updated'])
+                    self.assertNotIn('updated', row)
                     prefix = f'Study [{i}]/' if i else ''
                     raw = all_files.read(prefix + item['file'])
                     self.assertEqual(md5(raw).hexdigest(), row['md5'])

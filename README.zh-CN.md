@@ -36,6 +36,8 @@
 
 **Genre** 位于 **Artist** 之后，完整显示谱头中的 `#GENRE`，支持搜索和排序。两张 ice valley 差分的标题相同，可在 Genre 栏查看 `-32another-` 和 `-32maniac-`。在手机上，曲风显示在署名下方。
 
+**Updated** 是当前差分文件在本站发布或替换的日期。首次点击表头按最新日期优先排序，再次点击反向排序。可输入 `2026-12-29` 这样的日期检索。手机端在曲风下方显示日期，页脚的 **Table updated** 表示整张难度表的更新时间。
+
 Λ 表示本表收录等级。物量包含皿。**《翼》** 的 BPM 为 72–144，沿用原有艺术家署名，未补写差分作者。页面默认缩放至 150%。点击 **Song** 打开原曲页面，点击 **Chart** 下载单张差分。也可以在搜索框粘贴 MD5 查找谱面。
 
 点击曲名展开 PatternScope 密度图，再次点击收起。灰白色柱表示每秒的键数，柱底红色表示皿数，绿线代表主 BPM。下方色带合并相邻的同类键型段。默认选中末 20 小节，拖动选框可移动选区，拖动两侧可调整宽度。悬停、轻触或使用方向键可查看指定时刻的数据。预览无需启动本地服务。
@@ -48,13 +50,15 @@
 
 首页指向 [header.json](header.json)，表头再指向 [data.json](data.json)。每条记录的 `md5` 与 `sha256` 标识发布的差分，`org_md5` 标识对应原曲包中的参考原谱，`url_diff` 是差分直链。 `genre` 保留谱面曲风原文。`name_diff` 优先取曲名中的方括号标签，曲名无此标签时使用曲风末尾的短横线标签。
 
-确认发布后，将原样保留的差分放在 `downloads/`。在 [catalog.json](catalog.json) 中记录表等级、文件名、差分 MD5、参考原谱 MD5 和原曲链接，再更新 [site.json](site.json) 的日期。以下命令仅需 Python 3.11 或更高版本的标准库。构建脚本支持恒定 BPM 或使用 `03` 通道十六进制变速的无长音 7K 谱面。构建时合并 `#TITLE` 与可选的 `#SUBTITLE`，允许没有 `#SUBARTIST` 的谱面。收录其他格式前请先扩展解析器。
+确认发布后，将原样保留的差分放在 `downloads/`。在 [catalog.json](catalog.json) 中记录表等级、文件名、差分 MD5、参考原谱 MD5、原曲链接和每张谱的 `updated` 日期（`YYYY-MM-DD`），再更新 [site.json](site.json) 的日期。以下命令仅需 Python 3.11 或更高版本的标准库。构建脚本支持恒定 BPM 或使用 `03` 通道十六进制变速的无长音 7K 谱面。构建时合并 `#TITLE` 与可选的 `#SUBTITLE`，允许没有 `#SUBARTIST` 的谱面。收录其他格式前请先扩展解析器。
 
 ```sh
 python build.py
 python build.py --check
 python -B test_chart_labels.py
 ```
+
+只在新增或替换差分文件时设置对应的 `updated`。改名、调整表等级、改版或重新打包均保留原日期。构建时校验日期有效且不晚于表的更新日期。该字段只写入网页数据 `charts.js`，不影响客户端的 `data.json`。
 
 收录文件变化后，使用 BmsInfo 的 PatternScope 预览版更新 [density.js](density.js)。每张差分以 MD5 对应逐秒键数和皿数、段落标签、变速段、初始选区与 Burst 区间。校验时逐张比对收录清单、总物量与皿数。
 

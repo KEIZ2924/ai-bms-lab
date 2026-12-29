@@ -35,6 +35,7 @@ function makeRow(c) {
       <th scope="row" class="track">${toggle}</th>
       <td lang="ja" class="credits">${esc(credits(c))}</td>
       <td lang="ja" class="genre-name">${genre}</td>
+      <td class="chart-date"><time datetime="${esc(c.updated)}">${esc(c.updated)}</time></td>
       <td class="grab">
         <div class="file-actions">
           <a class="original" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open song page · ${esc(c.song)}" title="Open song page">${icon("external")}Song</a>
@@ -43,7 +44,7 @@ function makeRow(c) {
       </td>
     </tr>
     <tr id="density-${c.md5}" class="density-row" hidden>
-      <td colspan="5"></td>
+      <td colspan="6"></td>
     </tr>
   </tbody>`;
 }
@@ -70,11 +71,12 @@ $("rows").addEventListener("click",event=>{
 function render() {
   const term = normalized($("query").value);
   const rows = table.charts.filter(c => (!selected || c.level === selected) &&
-    normalized([c.title,credits(c),c.genre,c.file,c.md5,table.symbol+c.level].join(" ")).includes(term));
+    normalized([c.title,credits(c),c.genre,c.updated,c.file,c.md5,table.symbol+c.level].join(" ")).includes(term));
   const compare = (a,b) => {
     if (key === "artist") return credits(a).localeCompare(credits(b),"ja");
     if (key === "genre") return a.genre.localeCompare(b.genre,"ja");
     if (key === "song") return a.song.localeCompare(b.song,"ja");
+    if (key === "updated") return a.updated.localeCompare(b.updated);
     return Number(a[key])-Number(b[key]);
   };
   rows.sort((a,b) => direction * compare(a,b));
@@ -135,11 +137,11 @@ $("reset").onclick=()=>{
   $("query").focus();
 };
 for(const b of document.querySelectorAll("[data-sort]"))b.onclick=()=>{
-  direction=key===b.dataset.sort?-direction:1;
+  direction = key === b.dataset.sort ? -direction : (b.dataset.sort === "updated" ? -1 : 1);
   key=b.dataset.sort;
   render();
 };
-$("date").textContent = "Updated " + table.updated;
+$("date").textContent = "Table updated " + table.updated;
 $("levels").innerHTML = ["", ...levels].map(n =>
   `<button data-level="${n}">${n ? esc(table.symbol + n) : "All levels"}</button>`
 ).join("");

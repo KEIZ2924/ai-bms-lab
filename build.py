@@ -1,5 +1,6 @@
 """Build an offline-readable web catalog and the public 7K difficulty table."""
 from collections import Counter
+from datetime import date
 from fractions import Fraction
 from pathlib import Path
 from urllib.parse import quote, urlsplit
@@ -91,8 +92,16 @@ def check_density(web):
         assert sum(s for k,s,index in bins) == item['scratch']
 
 
+def release_date(value):
+    """Validate the exact date format displayed by the website."""
+    if not isinstance(value, str) or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', value):
+        raise ValueError(f'Expected a date in YYYY-MM-DD format, got {value!r}')
+    return date.fromisoformat(value)
+
+
 def generate():
     config = json.loads((ROOT/'site.json').read_text('utf8'))
+    table_date = release_date(config['updated'])
     symbol = config['symbol']
     for encoding in ('shift_jis','cp932'):
         for label in (config['name'],symbol):
@@ -125,7 +134,9 @@ def generate():
             assert item['url'].startswith('https://')
             fields = parse(raw)
             metadata = {key: value for key, value in item.items() if key != 'extra_audio'}
-            assert set(metadata) == {'level', 'file', 'md5', 'org_md5', 'url'}
+            assert set(metadata) == {'level', 'file', 'updated', 'md5', 'org_md5', 'url'}
+            if release_date(item['updated']) > table_date:
+                raise ValueError(f'Chart date exceeds the table date for {fname}')
             prefix = archive_prefix(item)
             audio = {}
             if prefix:
