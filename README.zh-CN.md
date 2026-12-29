@@ -1,14 +1,14 @@
 # KEIZのAI発狂BMS研究所 · Λ 7K
 
-[English](README.md) · [浏览难易度表](https://keiz2924.github.io/ai-bms-lab/) · [打包下载 11 张差分](https://keiz2924.github.io/ai-bms-lab/AI-BMS-Lab-7K.zip)
+[English](README.md) · [浏览难易度表](https://keiz2924.github.io/ai-bms-lab/) · [打包下载 13 张差分](https://keiz2924.github.io/ai-bms-lab/AI-BMS-Lab-7K.zip)
 
 把 `https://keiz2924.github.io/ai-bms-lab/` 添加到 BMS 客户端的难易度表设置中并刷新。导入难易度表会添加曲目列表，游玩前还需要单独安装差分。
 
 ## 安装差分
 
 1. 点击表中的 **Song** 链接，找到原曲作品页。请准备好对应的 BMS 原曲包，包括音源与图片。
-2. 下载单张差分，或解压合集 ZIP。ZIP 内含 9 个 `.bme` 和 2 个 `.bms` 文件，原曲包需要另行安装。
-3. 将差分与对应的原谱放进同一文件夹，重新扫描曲库。两个 Bit Runner 版本共用一个原曲文件夹。
+2. 下载单张差分，或解压合集 ZIP。ZIP 内含 9 个 `.bme` 和 4 个 `.bms` 文件，原曲包需要另行安装。
+3. 将差分放入对应的原曲文件夹，重新扫描曲库。两个 Bit Runner 版本共用一个原曲文件夹。两张 ice valley 差分都放在 maki 的原曲目录，无需追加音源包。
 
 **Chart** 提供单张差分。若按钮显示 **ZIP**，请将压缩包内的谱面和追加音源一起解压到原曲目录。合集会把这类差分与音源放在同名子文件夹里，请复制其中的文件。遇到同名但内容不同的文件，请先核对曲包版本。
 
@@ -16,7 +16,9 @@
 | --- | --- | --- |
 | Λ8 | 透明すぎた僕らの夏は。 · Setca. feat. 音崎リタ mov:tolz | [陽炎](https://keiz2924.github.io/ai-bms-lab/downloads/Toumei_Kagerou.bme) |
 | Λ9 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner-](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner-.bme) |
+| Λ9 | [ice valley "beyond the searoad"](https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38) · maki | [32ANOTHER](https://keiz2924.github.io/ai-bms-lab/downloads/icevalley_7a32.bms) |
 | Λ10 | Twilight · Alicia* | [ズレタソガレ](https://keiz2924.github.io/ai-bms-lab/downloads/Twilight%5BZureTasogare%5D.bme) |
+| Λ11 | [ice valley "beyond the searoad"](https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38) · maki | [32MANIAC](https://keiz2924.github.io/ai-bms-lab/downloads/icevalley_7maniac32.bms) |
 | Λ11 | その斯くも美しき紅に · 天音 | [緋の綾](https://keiz2924.github.io/ai-bms-lab/downloads/kourou_HiNoAya.bme) |
 | Λ11 | キミを守る剣 · 髭姫 feat.しゆ · LYRICS：茜 BGI：アカツキユウ | [誓約](https://keiz2924.github.io/ai-bms-lab/downloads/KimiWoMamoruTsurugi_Seiyaku.bme) |
 | Λ11 | クレオメ · ProjectG feat. 東 雪蓮 · obj:Gemini4 Neon | [Papillon](https://keiz2924.github.io/ai-bms-lab/downloads/_cleome_7k_papillon.bms) |
@@ -32,6 +34,8 @@
 
 网页与 UTF-8 表头均使用 **KEIZのAI発狂BMS研究所**，操作界面为英文。表名和符号 Λ 均可无损转换为 Shift_JIS 和 CP932。站点的表名、曲名及署名使用日文字形。**Artist** 一列完整显示两项署名。可搜索其中任一名字或整行署名。表数据中分别保留 `artist` 和 `subartist` 两个字段。
 
+**Genre** 位于 **Artist** 之后，完整显示谱头中的 `#GENRE`，支持搜索和排序。两张 ice valley 差分的标题相同，可在 Genre 栏查看 `-32another-` 和 `-32maniac-`。在手机上，曲风显示在署名下方。
+
 Λ 表示本表收录等级。物量包含皿。**《翼》** 的 BPM 为 72–144，沿用原有艺术家署名，未补写差分作者。页面默认缩放至 150%。点击 **Song** 打开原曲页面，点击 **Chart** 下载单张差分。也可以在搜索框粘贴 MD5 查找谱面。
 
 点击曲名展开 PatternScope 密度图，再次点击收起。灰白色柱表示每秒的键数，柱底红色表示皿数，绿线代表主 BPM。下方色带合并相邻的同类键型段。默认选中末 20 小节，拖动选框可移动选区，拖动两侧可调整宽度。悬停、轻触或使用方向键可查看指定时刻的数据。预览无需启动本地服务。
@@ -42,13 +46,14 @@
 
 仅在确认需要分发追加音源时，给收录项添加 `extra_audio`，用原文件名对应小写 SHA-256。保留 `downloads/` 中的原始差分。用 [make_kit](audio_packages.py) 生成 `packages/<差分文件主名>.zip`，只包含差分和清单中实际触发的同目录 WAV 或 OGG。构建时核对文件、哈希和内容。表中 `url_diff` 指向这个 ZIP，MD5 与 SHA-256 仍指向差分本身。运行 `python -B test_audio_packages.py` 检查下载结构。
 
-首页指向 [header.json](header.json)，表头再指向 [data.json](data.json)。每条记录的 `md5` 与 `sha256` 标识发布的差分，`org_md5` 标识对应原曲包中的参考原谱，`url_diff` 是差分直链。
+首页指向 [header.json](header.json)，表头再指向 [data.json](data.json)。每条记录的 `md5` 与 `sha256` 标识发布的差分，`org_md5` 标识对应原曲包中的参考原谱，`url_diff` 是差分直链。 `genre` 保留谱面曲风原文。`name_diff` 优先取曲名中的方括号标签，曲名无此标签时使用曲风末尾的短横线标签。
 
 确认发布后，将原样保留的差分放在 `downloads/`。在 [catalog.json](catalog.json) 中记录表等级、文件名、差分 MD5、参考原谱 MD5 和原曲链接，再更新 [site.json](site.json) 的日期。以下命令仅需 Python 3.11 或更高版本的标准库。构建脚本支持恒定 BPM 或使用 `03` 通道十六进制变速的无长音 7K 谱面。构建时合并 `#TITLE` 与可选的 `#SUBTITLE`，允许没有 `#SUBARTIST` 的谱面。收录其他格式前请先扩展解析器。
 
 ```sh
 python build.py
 python build.py --check
+python -B test_chart_labels.py
 ```
 
 收录文件变化后，使用 BmsInfo 的 PatternScope 预览版更新 [density.js](density.js)。每张差分以 MD5 对应逐秒键数和皿数、段落标签、变速段、初始选区与 Burst 区间。校验时逐张比对收录清单、总物量与皿数。

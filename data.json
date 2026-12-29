@@ -18,6 +18,23 @@
   },
   {
     "level": "9",
+    "title": "ice valley \"beyond the searoad\"",
+    "artist": "maki",
+    "subartist": "obj.AI発狂研究所",
+    "genre": "fantastical synth beat -32another-",
+    "md5": "633a491ae268fa66ebc87c034e184d9d",
+    "sha256": "9bcc7e93c72442ea2eecce37b06f310af30c15605185fdd68282116000f96cfd",
+    "org_md5": "97b5e9745c3afd03b079e39e5a315030",
+    "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38",
+    "url_diff": "https://keiz2924.github.io/ai-bms-lab/downloads/icevalley_7a32.bms",
+    "name_diff": "-32another-",
+    "mode": "beat-7k",
+    "note": 3889,
+    "judge": 3,
+    "total": 778.0
+  },
+  {
+    "level": "9",
     "title": "□浪漫 電脳 進行形！□ [Bit Runner-]",
     "artist": "暮狛",
     "subartist": "obj.AI発狂研究所",
@@ -49,6 +66,23 @@
     "note": 3756,
     "judge": 3,
     "total": 750.0
+  },
+  {
+    "level": "11",
+    "title": "ice valley \"beyond the searoad\"",
+    "artist": "maki",
+    "subartist": "obj.AI発狂研究所",
+    "genre": "fantastical synth beat -32maniac-",
+    "md5": "69708613fb1606e902affaae68daaa8a",
+    "sha256": "13df1b5da4830e83323e8d01fe7f2ff1766c0b5c97845d16aa0c4f58d1626dca",
+    "org_md5": "97b5e9745c3afd03b079e39e5a315030",
+    "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38",
+    "url_diff": "https://keiz2924.github.io/ai-bms-lab/downloads/icevalley_7maniac32.bms",
+    "name_diff": "-32maniac-",
+    "mode": "beat-7k",
+    "note": 4283,
+    "judge": 3,
+    "total": 857.0
   },
   {
     "level": "11",
