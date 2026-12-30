@@ -1,14 +1,14 @@
 # KEIZのAI発狂BMS研究所 · Λ 7K
 
-[English](README.md) · [浏览难易度表](https://keiz2924.github.io/ai-bms-lab/) · [打包下载 13 张差分](https://keiz2924.github.io/ai-bms-lab/AI-BMS-Lab-7K.zip)
+[English](README.md) · [浏览难易度表](https://keiz2924.github.io/ai-bms-lab/) · [打包下载 12 张差分](https://keiz2924.github.io/ai-bms-lab/AI-BMS-Lab-7K.zip)
 
 把 `https://keiz2924.github.io/ai-bms-lab/` 添加到 BMS 客户端的难易度表设置中并刷新。导入难易度表会添加曲目列表，游玩前还需要单独安装差分。
 
 ## 安装差分
 
 1. 点击表中的 **Song** 链接，找到原曲作品页。请准备好对应的 BMS 原曲包，包括音源与图片。
-2. 下载单张差分，或解压合集 ZIP。ZIP 内含 9 个 `.bme` 和 4 个 `.bms` 文件，原曲包需要另行安装。
-3. 将差分放入对应的原曲文件夹，重新扫描曲库。两个 Bit Runner 版本共用一个原曲文件夹。两张 ice valley 差分都放在 maki 的原曲目录，无需追加音源包。
+2. 下载单张差分，或解压合集 ZIP。ZIP 内含 9 个 `.bme` 和 3 个 `.bms` 文件，原曲包需要另行安装。
+3. 将差分放入对应的原曲文件夹，重新扫描曲库。两个 Bit Runner 版本共用一个原曲文件夹。ice valley 的 32ANOTHER 放在 maki 的原曲目录，无需追加音源包。
 
 **Chart** 提供单张差分。若按钮显示 **ZIP**，请将压缩包内的谱面和追加音源一起解压到原曲目录。合集会把这类差分与音源放在同名子文件夹里，请复制其中的文件。遇到同名但内容不同的文件，请先核对曲包版本。
 
@@ -18,7 +18,6 @@
 | Λ9 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner-](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner-.bme) |
 | Λ9 | [ice valley "beyond the searoad"](https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38) · maki | [32ANOTHER](https://keiz2924.github.io/ai-bms-lab/downloads/icevalley_7a32.bms) |
 | Λ10 | Twilight · Alicia* | [ズレタソガレ](https://keiz2924.github.io/ai-bms-lab/downloads/Twilight%5BZureTasogare%5D.bme) |
-| Λ11 | [ice valley "beyond the searoad"](https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38) · maki | [32MANIAC](https://keiz2924.github.io/ai-bms-lab/downloads/icevalley_7maniac32.bms) |
 | Λ11 | その斯くも美しき紅に · 天音 | [緋の綾](https://keiz2924.github.io/ai-bms-lab/downloads/kourou_HiNoAya.bme) |
 | Λ11 | キミを守る剣 · 髭姫 feat.しゆ · LYRICS：茜 BGI：アカツキユウ | [誓約](https://keiz2924.github.io/ai-bms-lab/downloads/KimiWoMamoruTsurugi_Seiyaku.bme) |
 | Λ11 | クレオメ · ProjectG feat. 東 雪蓮 · obj:Gemini4 Neon | [Papillon](https://keiz2924.github.io/ai-bms-lab/downloads/_cleome_7k_papillon.bms) |
@@ -34,7 +33,7 @@
 
 网页与 UTF-8 表头均使用 **KEIZのAI発狂BMS研究所**，操作界面为英文。表名和符号 Λ 均可无损转换为 Shift_JIS 和 CP932。站点的表名、曲名及署名使用日文字形。**Artist** 一列完整显示两项署名。可搜索其中任一名字或整行署名。表数据中分别保留 `artist` 和 `subartist` 两个字段。
 
-**Genre** 位于 **Artist** 之后，完整显示谱头中的 `#GENRE`，支持搜索和排序。两张 ice valley 差分的标题相同，可在 Genre 栏查看 `-32another-` 和 `-32maniac-`。在手机上，曲风显示在署名下方。
+**Genre** 位于 **Artist** 之后，完整显示谱头中的 `#GENRE`，支持搜索和排序。ice valley 的差分名 `-32another-` 显示在 Genre 栏。在手机上，曲风显示在署名下方。
 
 **Updated** 是当前差分文件在本站发布或替换的日期。首次点击表头按最新日期优先排序，再次点击反向排序。可输入 `2026-12-29` 这样的日期检索。手机端在曲风下方显示日期，页脚的 **Table updated** 表示整张难度表的更新时间。
 

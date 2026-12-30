@@ -2,7 +2,7 @@ window.TABLE = {
   "name": "KEIZのAI発狂BMS研究所",
   "symbol": "Λ",
   "origin": "https://keiz2924.github.io/ai-bms-lab/",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "charts": [
     {
       "title": "透明すぎた僕らの夏は。 [陽炎]",
@@ -91,28 +91,6 @@ window.TABLE = {
       "org_md5": "8dad13fa1f3975e0070673de0d6fd3d1",
       "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=76&num=18",
       "link": "downloads/Twilight%5BZureTasogare%5D.bme"
-    },
-    {
-      "title": "ice valley \"beyond the searoad\"",
-      "song": "ice valley \"beyond the searoad\"",
-      "diff": "32maniac",
-      "artist": "maki",
-      "subartist": "obj.AI発狂研究所",
-      "bpm": 136,
-      "notes": 4283,
-      "scratch": 114,
-      "genre": "fantastical synth beat -32maniac-",
-      "playlevel": "11",
-      "difficulty": "5",
-      "rank": 3,
-      "total": 857.0,
-      "level": "11",
-      "file": "icevalley_7maniac32.bms",
-      "updated": "2026-12-29",
-      "md5": "69708613fb1606e902affaae68daaa8a",
-      "org_md5": "97b5e9745c3afd03b079e39e5a315030",
-      "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38",
-      "link": "downloads/icevalley_7maniac32.bms"
     },
     {
       "title": "その斯くも美しき紅に [緋の綾]",

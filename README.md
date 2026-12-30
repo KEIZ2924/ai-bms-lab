@@ -1,14 +1,14 @@
 # KEIZのAI発狂BMS研究所 · Λ 7K
 
-[简体中文](README.zh-CN.md) · [Browse charts](https://keiz2924.github.io/ai-bms-lab/) · [Download all 13 charts](https://keiz2924.github.io/ai-bms-lab/AI-BMS-Lab-7K.zip)
+[简体中文](README.zh-CN.md) · [Browse charts](https://keiz2924.github.io/ai-bms-lab/) · [Download all 12 charts](https://keiz2924.github.io/ai-bms-lab/AI-BMS-Lab-7K.zip)
 
 Add `https://keiz2924.github.io/ai-bms-lab/` to your BMS player's difficulty table settings and refresh. Importing the table adds the song list. To play, install the charts separately.
 
 ## Install the charts
 
 1. Follow the **Song** link in the table to find the original release. You need the matching BMS song package, including its audio and images.
-2. Download a single chart or extract the collection ZIP. The ZIP contains nine `.bme` and four `.bms` files. Install the original song packages separately.
-3. Put each chart next to its original BMS file and rescan your library. Both Bit Runner versions share one folder. Both ice valley charts go in maki’s original song folder without any extra sound pack.
+2. Download a single chart or extract the collection ZIP. The ZIP contains nine `.bme` and three `.bms` files. Install the original song packages separately.
+3. Put each chart next to its original BMS file and rescan your library. Both Bit Runner versions share one folder. The ice valley 32ANOTHER chart goes in maki’s original song folder without any extra sound pack.
 
 **Chart** downloads a standalone chart. If the button reads **ZIP**, extract both the chart and the included sounds into the original song folder. In the full collection these files share a subfolder named after the chart. Copy its contents together. Check the song version if a file of the same name has different contents.
 
@@ -18,7 +18,6 @@ Add `https://keiz2924.github.io/ai-bms-lab/` to your BMS player's difficulty tab
 | Λ9 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner-](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner-.bme) |
 | Λ9 | [ice valley "beyond the searoad"](https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38) · maki | [32ANOTHER](https://keiz2924.github.io/ai-bms-lab/downloads/icevalley_7a32.bms) |
 | Λ10 | Twilight · Alicia* | [ズレタソガレ](https://keiz2924.github.io/ai-bms-lab/downloads/Twilight%5BZureTasogare%5D.bme) |
-| Λ11 | [ice valley "beyond the searoad"](https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38) · maki | [32MANIAC](https://keiz2924.github.io/ai-bms-lab/downloads/icevalley_7maniac32.bms) |
 | Λ11 | その斯くも美しき紅に · 天音 | [緋の綾](https://keiz2924.github.io/ai-bms-lab/downloads/kourou_HiNoAya.bme) |
 | Λ11 | キミを守る剣 · 髭姫 feat.しゆ · LYRICS：茜 BGI：アカツキユウ | [誓約](https://keiz2924.github.io/ai-bms-lab/downloads/KimiWoMamoruTsurugi_Seiyaku.bme) |
 | Λ11 | クレオメ · ProjectG feat. 東 雪蓮 · obj:Gemini4 Neon | [Papillon](https://keiz2924.github.io/ai-bms-lab/downloads/_cleome_7k_papillon.bms) |
@@ -34,7 +33,7 @@ For **ユリアの歌**, use the compatible `julia_delayuta.bme` with the origin
 
 The website and the UTF-8 table header use **KEIZのAI発狂BMS研究所**. Controls are in English. Both the name and Λ round-trip through Shift_JIS and CP932. The site requests Japanese glyphs for the heading, song titles and credits. The **Artist** column shows both credits in full. Search for either name or the complete credit line. The table data preserves `artist` and `subartist` separately.
 
-**Genre** follows **Artist** and displays the full `#GENRE` field. Search by genre or select the header to sort. The two ice valley charts have the same title. Look for `-32another-` and `-32maniac-` in the Genre column. On mobile the genre appears below the credits.
+**Genre** follows **Artist** and displays the full `#GENRE` field. Search by genre or select the header to sort. For ice valley, look for `-32another-` in the Genre column. On mobile the genre appears below the credits.
 
 **Updated** shows when each chart file was first published here or last replaced. Select the column header once for newest first and again for oldest first. Search for a date such as `2026-12-29`. On phones the date appears below the genre. **Table updated** in the footer refers to the collection as a whole.
 
