@@ -1,14 +1,14 @@
 # KEIZのAI発狂BMS研究所 · Λ 7K
 
-[English](README.md) · [浏览难易度表](https://keiz2924.github.io/ai-bms-lab/) · [打包下载 12 张差分](https://keiz2924.github.io/ai-bms-lab/AI-BMS-Lab-7K.zip)
+[English](README.md) · [浏览难易度表](https://keiz2924.github.io/ai-bms-lab/) · [打包下载 13 张差分](https://keiz2924.github.io/ai-bms-lab/AI-BMS-Lab-7K.zip)
 
 把 `https://keiz2924.github.io/ai-bms-lab/` 添加到 BMS 客户端的难易度表设置中并刷新。导入难易度表会添加曲目列表，游玩前还需要单独安装差分。
 
 ## 安装差分
 
 1. 点击表中的 **Song** 链接，找到原曲作品页。请准备好对应的 BMS 原曲包，包括音源与图片。
-2. 下载单张差分，或解压合集 ZIP。ZIP 内含 9 个 `.bme` 和 3 个 `.bms` 文件，原曲包需要另行安装。
-3. 将差分放入对应的原曲文件夹，重新扫描曲库。两个 Bit Runner 版本共用一个原曲文件夹。ice valley 的 32ANOTHER 放在 maki 的原曲目录，无需追加音源包。
+2. 下载单张差分，或解压合集 ZIP。ZIP 内含 9 个 `.bme` 和 4 个 `.bms` 文件，原曲包需要另行安装。
+3. 将差分放入对应的原曲文件夹，重新扫描曲库。两个 Bit Runner 版本共用一个原曲文件夹。ice valley 的 32ANOTHER 和 32MANIAC 都放在 maki 的原曲目录，无需追加音源包。
 
 **Chart** 提供单张差分。若按钮显示 **ZIP**，请将压缩包内的谱面和追加音源一起解压到原曲目录。合集会把这类差分与音源放在同名子文件夹里，请复制其中的文件。遇到同名但内容不同的文件，请先核对曲包版本。
 
@@ -18,6 +18,7 @@
 | Λ9 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner-](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner-.bme) |
 | Λ9 | [ice valley "beyond the searoad"](https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38) · maki | [32ANOTHER](https://keiz2924.github.io/ai-bms-lab/downloads/icevalley_7a32.bms) |
 | Λ10 | Twilight · Alicia* | [ズレタソガレ](https://keiz2924.github.io/ai-bms-lab/downloads/Twilight%5BZureTasogare%5D.bme) |
+| Λ11 | [ice valley "beyond the searoad"](https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38) · maki | [32MANIAC](https://keiz2924.github.io/ai-bms-lab/downloads/icevalley_7maniac32.bms) |
 | Λ11 | その斯くも美しき紅に · 天音 | [緋の綾](https://keiz2924.github.io/ai-bms-lab/downloads/kourou_HiNoAya.bme) |
 | Λ11 | キミを守る剣 · 髭姫 feat.しゆ · LYRICS：茜 BGI：アカツキユウ | [誓約](https://keiz2924.github.io/ai-bms-lab/downloads/KimiWoMamoruTsurugi_Seiyaku.bme) |
 | Λ11 | クレオメ · ProjectG feat. 東 雪蓮 · obj:Gemini4 Neon | [Papillon](https://keiz2924.github.io/ai-bms-lab/downloads/_cleome_7k_papillon.bms) |
@@ -35,9 +36,9 @@
 
 **Genre** 位于 **Artist** 之后，完整显示谱头中的 `#GENRE`，支持搜索和排序。ice valley 的差分名 `-32another-` 显示在 Genre 栏。在手机上，曲风显示在署名下方。
 
-**Updated** 是当前差分文件在本站发布或替换的日期。首次点击表头按最新日期优先排序，再次点击反向排序。可输入 `2026-12-29` 这样的日期检索。手机端在曲风下方显示日期，页脚的 **Table updated** 表示整张难度表的更新时间。
+**Updated** 显示正式差分文件的最后修改日期，按 UTC+8 计算。首次点击表头按最新日期优先排序，再次点击反向排序。可输入 `2026-12-29` 这样的日期检索。手机端在曲风下方显示日期，页脚的 **Table updated** 表示整张难度表的更新时间。
 
-Λ 表示本表收录等级。物量包含皿。**《翼》** 的 BPM 为 72–144，沿用原有艺术家署名，未补写差分作者。页面默认缩放至 150%。点击 **Song** 打开原曲页面，点击 **Chart** 下载单张差分。也可以在搜索框粘贴 MD5 查找谱面。
+Λ 等级由 EASY 估值四舍五入取整。物量包含皿。**《翼》** 的 BPM 为 72–144，沿用原有艺术家署名，未补写差分作者。页面默认缩放至 150%。点击 **Song** 打开原曲页面，点击 **Chart** 下载单张差分。也可以在搜索框粘贴 MD5 查找谱面。
 
 点击曲名展开 PatternScope 密度图，再次点击收起。灰白色柱表示每秒的键数，柱底红色表示皿数，绿线代表主 BPM。下方色带合并相邻的同类键型段。默认选中末 20 小节，拖动选框可移动选区，拖动两侧可调整宽度。悬停、轻触或使用方向键可查看指定时刻的数据。预览无需启动本地服务。
 
@@ -57,7 +58,7 @@ python build.py --check
 python -B test_chart_labels.py
 ```
 
-只在新增或替换差分文件时设置对应的 `updated`。改名、调整表等级、改版或重新打包均保留原日期。构建时校验日期有效且不晚于表的更新日期。该字段只写入网页数据 `charts.js`，不影响客户端的 `data.json`。
+复制差分前，从正式曲库读取文件的最后修改时间并按 UTC+8 换算为 `updated` 日期。Git 检出、网页重建和 ZIP 重新打包均保留该日期。构建时校验日期有效且不晚于表的更新日期。该字段只写入网页数据 `charts.js`，不影响客户端的 `data.json`。
 
 收录文件变化后，使用 BmsInfo 的 PatternScope 预览版更新 [density.js](density.js)。每张差分以 MD5 对应逐秒键数和皿数、段落标签、变速段、初始选区与 Burst 区间。校验时逐张比对收录清单、总物量与皿数。
 

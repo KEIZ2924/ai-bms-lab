@@ -69,6 +69,23 @@
   },
   {
     "level": "11",
+    "title": "ice valley \"beyond the searoad\"",
+    "artist": "maki",
+    "subartist": "obj.AI発狂研究所",
+    "genre": "fantastical synth beat -32maniac-",
+    "md5": "c0b433f06520fceb420c08785c52e2da",
+    "sha256": "1c9746e56235bec73392723f5f455c5ab8dd1a35a462a715dbbacf1267f39ee9",
+    "org_md5": "97b5e9745c3afd03b079e39e5a315030",
+    "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38",
+    "url_diff": "https://keiz2924.github.io/ai-bms-lab/downloads/icevalley_7maniac32.bms",
+    "name_diff": "-32maniac-",
+    "mode": "beat-7k",
+    "note": 4281,
+    "judge": 3,
+    "total": 857.0
+  },
+  {
+    "level": "11",
     "title": "その斯くも美しき紅に [緋の綾]",
     "artist": "天音",
     "subartist": "obj.AI発狂研究所",
