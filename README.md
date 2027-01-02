@@ -1,13 +1,13 @@
 # KEIZのAI発狂BMS研究所 · Λ 7K
 
-[简体中文](README.zh-CN.md) · [Browse charts](https://keiz2924.github.io/ai-bms-lab/) · [Download all 13 charts](https://keiz2924.github.io/ai-bms-lab/AI-BMS-Lab-7K.zip)
+[简体中文](README.zh-CN.md) · [Browse charts](https://keiz2924.github.io/ai-bms-lab/) · [Download all 14 charts](https://keiz2924.github.io/ai-bms-lab/AI-BMS-Lab-7K.zip)
 
 Add `https://keiz2924.github.io/ai-bms-lab/` to your BMS player's difficulty table settings and refresh. Importing the table adds the song list. To play, install the charts separately.
 
 ## Install the charts
 
 1. Follow the **Song** link in the table to find the original release. You need the matching BMS song package, including its audio and images.
-2. Download a single chart or extract the collection ZIP. The ZIP contains nine `.bme` and four `.bms` files. Install the original song packages separately.
+2. Download a single chart or extract the collection ZIP. It includes ten `.bme` files, four `.bms` files and the 128 extra WAVs for 時計仕掛けの少女. Install the original song packages separately.
 3. Put each chart next to its original BMS file and rescan your library. Both Bit Runner versions share one folder. Both ice valley charts, 32ANOTHER and 32MANIAC, use maki’s original package without any additional sounds.
 
 **Chart** downloads a standalone chart. If the button reads **ZIP**, extract both the chart and the included sounds into the original song folder. In the full collection these files share a subfolder named after the chart. Copy its contents together. Check the song version if a file of the same name has different contents.
@@ -25,10 +25,13 @@ Add `https://keiz2924.github.io/ai-bms-lab/` to your BMS player's difficulty tab
 | Λ11 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner.bme) |
 | Λ11 | その斯くも美しき紅に · 天音 | [緋の綾](https://keiz2924.github.io/ai-bms-lab/downloads/kourou_HiNoAya.bme) |
 | Λ11 | クレオメ · ProjectG feat. 東 雪蓮 · obj:Gemini4 Neon | [Papillon](https://keiz2924.github.io/ai-bms-lab/downloads/_cleome_7k_papillon.bms) |
+| Λ11 | [時計仕掛けの少女](https://www.mediafire.com/file/5x7aeezm20yvlgq/tokeizikake.rar/file) · ridis(Rai) · obj.超物量実験部 | [-32Luantic- · ZIP](https://keiz2924.github.io/ai-bms-lab/packages/np_7lunatic32.zip) |
 | Λ12 | Rigel · ridis · obj:Gemini4 Neon | [Blue Supergiant](https://keiz2924.github.io/ai-bms-lab/downloads/_rigel_7k_blue_supergiant.bms) |
 | Λ12 | ユリアの歌 · ぷらすちっくとユリアさん feat.來香 滄/obj:KZ | [ディレイの歌](https://keiz2924.github.io/ai-bms-lab/downloads/julia_delayuta.bme) |
 
 For **キミを守る剣**, install the 7K chart in the original PMS song folder. The table uses the included EX chart to identify the song package.
+
+For **時計仕掛けの少女 -32Luantic-**, place `np_7lunatic32.bme` and all 128 WAVs from the single ZIP or the collection's `np_7lunatic32/` folder alongside `np.bme`. The extra cuts by Crude Sound Cutter use the filenames `np21_000.wav` through `np21_063.wav` and `np22_000.wav` through `np22_063.wav`. The table identifies the chart by the MD5 of the BME file.
 
 For **ユリアの歌**, use the compatible `julia_delayuta.bme` with the original EX song files. **クレオメ** and its original chart both reference `_BGA.wmv`. If the package has only `_BGA.mp4`, video playback depends on whether the player can match it by filename stem.
 
