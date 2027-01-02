@@ -29,7 +29,7 @@ class ReleaseDates(unittest.TestCase):
 
 class ChartLabels(unittest.TestCase):
     def test_numbered_series_keeps_original_spelling(self):
-        for label in ('32Luantic', '24Another'):
+        for label in ('32Lunatic', '24Another', '32MANIAQ'):
             title = f'Track -{label}-'
             row = parse(chart(title, 'instrumental'))
             self.assertEqual((row['song'], row['diff'], row['title']), ('Track', label, title))

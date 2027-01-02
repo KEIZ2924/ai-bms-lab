@@ -103,6 +103,23 @@
   },
   {
     "level": "10",
+    "title": "透明すぎた僕らの夏は。 [陽炎+]",
+    "artist": "Setca. feat. 音崎リタ mov:tolz",
+    "subartist": "obj.AI発狂研究所",
+    "genre": "Summer Diary",
+    "md5": "fc61a759b3a1db45c241df73fd928ea6",
+    "sha256": "176882f05fed3dcf9a39349c927997e0046b5eeaf54d05debb474b53dd55bea3",
+    "org_md5": "a9eb554504e796cba98dd5f1eb6ee101",
+    "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=133&num=370",
+    "url_diff": "https://keiz2924.github.io/ai-bms-lab/downloads/Toumei_Kagerou_Plus.bme",
+    "name_diff": "[陽炎+]",
+    "mode": "beat-7k",
+    "note": 4219,
+    "judge": 3,
+    "total": 844.0
+  },
+  {
+    "level": "10",
     "title": "飛翔転生 -vocal ver- [翼]",
     "artist": "RainDrops",
     "subartist": "",
@@ -185,6 +202,23 @@
     "note": 3249,
     "judge": 3,
     "total": 747.0
+  },
+  {
+    "level": "11",
+    "title": "時計仕掛けの少女 -32Lunatic-",
+    "artist": "ridis(Rai)",
+    "subartist": "obj.超物量実験部",
+    "genre": "instrumental",
+    "md5": "7e3dec165f7bfa028b612a0f2d447707",
+    "sha256": "fa26f3a81abe3fa43f6f055bf0779aa79c9d2ef46a548530222ac74ed4905a00",
+    "org_md5": "c408de4964491c328bffe85735244d97",
+    "url": "https://www.mediafire.com/file/5x7aeezm20yvlgq/tokeizikake.rar/file",
+    "url_diff": "https://keiz2924.github.io/ai-bms-lab/packages/np_7lunatic32.zip",
+    "name_diff": "-32Lunatic-",
+    "mode": "beat-7k",
+    "note": 7777,
+    "judge": 3,
+    "total": 1556.0
   },
   {
     "level": "12",
