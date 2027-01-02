@@ -14,18 +14,18 @@
 
 | 等级 | 曲名 · 作者 | 差分 |
 | --- | --- | --- |
-| Λ8 | 透明すぎた僕らの夏は。 · Setca. feat. 音崎リタ mov:tolz | [陽炎](https://keiz2924.github.io/ai-bms-lab/downloads/Toumei_Kagerou.bme) |
-| Λ9 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner-](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner-.bme) |
+| Λ7 | 透明すぎた僕らの夏は。 · Setca. feat. 音崎リタ mov:tolz | [陽炎](https://keiz2924.github.io/ai-bms-lab/downloads/Toumei_Kagerou.bme) |
+| Λ8 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner-](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner-.bme) |
+| Λ9 | Twilight · Alicia* | [ズレタソガレ](https://keiz2924.github.io/ai-bms-lab/downloads/Twilight%5BZureTasogare%5D.bme) |
 | Λ9 | [ice valley "beyond the searoad"](https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38) · maki | [32ANOTHER](https://keiz2924.github.io/ai-bms-lab/downloads/icevalley_7a32.bms) |
-| Λ10 | Twilight · Alicia* | [ズレタソガレ](https://keiz2924.github.io/ai-bms-lab/downloads/Twilight%5BZureTasogare%5D.bme) |
-| Λ11 | [ice valley "beyond the searoad"](https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38) · maki | [32MANIAC](https://keiz2924.github.io/ai-bms-lab/downloads/icevalley_7maniac32.bms) |
+| Λ10 | [ice valley "beyond the searoad"](https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38) · maki | [32MANIAC](https://keiz2924.github.io/ai-bms-lab/downloads/icevalley_7maniac32.bms) |
+| Λ10 | キミを守る剣 · 髭姫 feat.しゆ · LYRICS：茜 BGI：アカツキユウ | [誓約](https://keiz2924.github.io/ai-bms-lab/downloads/KimiWoMamoruTsurugi_Seiyaku.bme) |
+| Λ10 | 飛翔転生 -vocal ver- · RainDrops | [翼](https://keiz2924.github.io/ai-bms-lab/downloads/_hisyou-tensei-vo-tsubasa.bme) |
+| Λ11 | Start over agaIn (BMS Edit) · Sakamiya feat.一花 · img:ttv | [7Key/Phantasm?](https://keiz2924.github.io/ai-bms-lab/downloads/Start_over_agaIn_PHANTASM.bme) |
+| Λ11 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner.bme) |
 | Λ11 | その斯くも美しき紅に · 天音 | [緋の綾](https://keiz2924.github.io/ai-bms-lab/downloads/kourou_HiNoAya.bme) |
-| Λ11 | キミを守る剣 · 髭姫 feat.しゆ · LYRICS：茜 BGI：アカツキユウ | [誓約](https://keiz2924.github.io/ai-bms-lab/downloads/KimiWoMamoruTsurugi_Seiyaku.bme) |
 | Λ11 | クレオメ · ProjectG feat. 東 雪蓮 · obj:Gemini4 Neon | [Papillon](https://keiz2924.github.io/ai-bms-lab/downloads/_cleome_7k_papillon.bms) |
-| Λ11 | 飛翔転生 -vocal ver- · RainDrops | [翼](https://keiz2924.github.io/ai-bms-lab/downloads/_hisyou-tensei-vo-tsubasa.bme) |
 | Λ12 | Rigel · ridis · obj:Gemini4 Neon | [Blue Supergiant](https://keiz2924.github.io/ai-bms-lab/downloads/_rigel_7k_blue_supergiant.bms) |
-| Λ12 | Start over agaIn (BMS Edit) · Sakamiya feat.一花 · img:ttv | [7Key/Phantasm?](https://keiz2924.github.io/ai-bms-lab/downloads/Start_over_agaIn_PHANTASM.bme) |
-| Λ12 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner.bme) |
 | Λ12 | ユリアの歌 · ぷらすちっくとユリアさん feat.來香 滄/obj:KZ | [ディレイの歌](https://keiz2924.github.io/ai-bms-lab/downloads/julia_delayuta.bme) |
 
 **《キミを守る剣》** 的 7K 差分直接放入 PMS 原曲包即可。表格使用原包内的 EX 谱面识别曲目。
@@ -38,7 +38,7 @@
 
 **Updated** 显示正式差分文件的最后修改日期，按 UTC+8 计算。首次点击表头按最新日期优先排序，再次点击反向排序。可输入 `2026-12-29` 这样的日期检索。手机端在曲风下方显示日期，页脚的 **Table updated** 表示整张难度表的更新时间。
 
-Λ 等级由 EASY 估值四舍五入取整。物量包含皿。**《翼》** 的 BPM 为 72–144，沿用原有艺术家署名，未补写差分作者。页面默认缩放至 150%。点击 **Song** 打开原曲页面，点击 **Chart** 下载单张差分。也可以在搜索框粘贴 MD5 查找谱面。
+Λ 等级取 EASY 估值的整数部分，例如 st10.72 对应 Λ10。新差分的 `#PLAYLEVEL` 使用相同的值。已发布的差分保留原谱头、文件名和哈希。物量包含皿。**《翼》** 的 BPM 为 72–144，沿用原有艺术家署名，未补写差分作者。页面默认缩放至 150%。点击 **Song** 打开原曲页面，点击 **Chart** 下载单张差分。也可以在搜索框粘贴 MD5 查找谱面。
 
 点击曲名展开 PatternScope 密度图，再次点击收起。灰白色柱表示每秒的键数，柱底红色表示皿数，绿线代表主 BPM。下方色带合并相邻的同类键型段。默认选中末 20 小节，拖动选框可移动选区，拖动两侧可调整宽度。悬停、轻触或使用方向键可查看指定时刻的数据。预览无需启动本地服务。
 

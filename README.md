@@ -14,18 +14,18 @@ Add `https://keiz2924.github.io/ai-bms-lab/` to your BMS player's difficulty tab
 
 | Level | Song · Artist | Chart |
 | --- | --- | --- |
-| Λ8 | 透明すぎた僕らの夏は。 · Setca. feat. 音崎リタ mov:tolz | [陽炎](https://keiz2924.github.io/ai-bms-lab/downloads/Toumei_Kagerou.bme) |
-| Λ9 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner-](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner-.bme) |
+| Λ7 | 透明すぎた僕らの夏は。 · Setca. feat. 音崎リタ mov:tolz | [陽炎](https://keiz2924.github.io/ai-bms-lab/downloads/Toumei_Kagerou.bme) |
+| Λ8 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner-](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner-.bme) |
+| Λ9 | Twilight · Alicia* | [ズレタソガレ](https://keiz2924.github.io/ai-bms-lab/downloads/Twilight%5BZureTasogare%5D.bme) |
 | Λ9 | [ice valley "beyond the searoad"](https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38) · maki | [32ANOTHER](https://keiz2924.github.io/ai-bms-lab/downloads/icevalley_7a32.bms) |
-| Λ10 | Twilight · Alicia* | [ズレタソガレ](https://keiz2924.github.io/ai-bms-lab/downloads/Twilight%5BZureTasogare%5D.bme) |
-| Λ11 | [ice valley "beyond the searoad"](https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38) · maki | [32MANIAC](https://keiz2924.github.io/ai-bms-lab/downloads/icevalley_7maniac32.bms) |
+| Λ10 | [ice valley "beyond the searoad"](https://manbow.nothing.sh/event/event.cgi?action=More_def&event=74&num=38) · maki | [32MANIAC](https://keiz2924.github.io/ai-bms-lab/downloads/icevalley_7maniac32.bms) |
+| Λ10 | キミを守る剣 · 髭姫 feat.しゆ · LYRICS：茜 BGI：アカツキユウ | [誓約](https://keiz2924.github.io/ai-bms-lab/downloads/KimiWoMamoruTsurugi_Seiyaku.bme) |
+| Λ10 | 飛翔転生 -vocal ver- · RainDrops | [翼](https://keiz2924.github.io/ai-bms-lab/downloads/_hisyou-tensei-vo-tsubasa.bme) |
+| Λ11 | Start over agaIn (BMS Edit) · Sakamiya feat.一花 · img:ttv | [7Key/Phantasm?](https://keiz2924.github.io/ai-bms-lab/downloads/Start_over_agaIn_PHANTASM.bme) |
+| Λ11 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner.bme) |
 | Λ11 | その斯くも美しき紅に · 天音 | [緋の綾](https://keiz2924.github.io/ai-bms-lab/downloads/kourou_HiNoAya.bme) |
-| Λ11 | キミを守る剣 · 髭姫 feat.しゆ · LYRICS：茜 BGI：アカツキユウ | [誓約](https://keiz2924.github.io/ai-bms-lab/downloads/KimiWoMamoruTsurugi_Seiyaku.bme) |
 | Λ11 | クレオメ · ProjectG feat. 東 雪蓮 · obj:Gemini4 Neon | [Papillon](https://keiz2924.github.io/ai-bms-lab/downloads/_cleome_7k_papillon.bms) |
-| Λ11 | 飛翔転生 -vocal ver- · RainDrops | [翼](https://keiz2924.github.io/ai-bms-lab/downloads/_hisyou-tensei-vo-tsubasa.bme) |
 | Λ12 | Rigel · ridis · obj:Gemini4 Neon | [Blue Supergiant](https://keiz2924.github.io/ai-bms-lab/downloads/_rigel_7k_blue_supergiant.bms) |
-| Λ12 | Start over agaIn (BMS Edit) · Sakamiya feat.一花 · img:ttv | [7Key/Phantasm?](https://keiz2924.github.io/ai-bms-lab/downloads/Start_over_agaIn_PHANTASM.bme) |
-| Λ12 | □浪漫 電脳 進行形！□ · 暮狛 | [Bit Runner](https://keiz2924.github.io/ai-bms-lab/downloads/RomanDenno_BitRunner.bme) |
 | Λ12 | ユリアの歌 · ぷらすちっくとユリアさん feat.來香 滄/obj:KZ | [ディレイの歌](https://keiz2924.github.io/ai-bms-lab/downloads/julia_delayuta.bme) |
 
 For **キミを守る剣**, install the 7K chart in the original PMS song folder. The table uses the included EX chart to identify the song package.
@@ -38,7 +38,7 @@ The website and the UTF-8 table header use **KEIZのAI発狂BMS研究所**. Cont
 
 **Updated** shows the last modification date of each released chart file in UTC+8. Select the column header once for newest first and again for oldest first. Search for a date such as `2026-12-29`. On phones the date appears below the genre. **Table updated** in the footer refers to the collection as a whole.
 
-Λ is the EASY rating rounded to the nearest integer, with ties rounded up. Notes include scratches. **翼** has a tempo range of 72–144 BPM and retains its original artist credit without an added chart author. The page opens at 150% scale. **Song** opens the source page and **Chart** downloads the chart. Paste an MD5 into the search box to find a chart.
+Λ uses the integer part of the EASY rating. For example, st10.72 maps to Λ10. New charts use the same value for `#PLAYLEVEL`. Previously published charts keep their original headers, filenames and hashes. Notes include scratches. **翼** has a tempo range of 72–144 BPM and retains its original artist credit without an added chart author. The page opens at 150% scale. **Song** opens the source page and **Chart** downloads the chart. Paste an MD5 into the search box to find a chart.
 
 Select a title to open its PatternScope density graph. Select it again to collapse it. Gray columns show the keys and red segments show the scratch count for each second. The green line marks the main tempo. The colored strip below the bars groups adjacent sections of the same pattern family. Drag the frame to move the selection or drag either edge to resize it. The initial selection covers the last 20 measures. Hover, tap or use the arrow keys to inspect a time. The previews work without a local service.
 
