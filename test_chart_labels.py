@@ -28,6 +28,16 @@ class ReleaseDates(unittest.TestCase):
 
 
 class ChartLabels(unittest.TestCase):
+    def test_numbered_series_keeps_original_spelling(self):
+        for label in ('32Luantic', '24Another'):
+            title = f'Track -{label}-'
+            row = parse(chart(title, 'instrumental'))
+            self.assertEqual((row['song'], row['diff'], row['title']), ('Track', label, title))
+
+    def test_ordinary_dashed_title_stays_in_song(self):
+        row = parse(chart('Track -vocal ver-', 'Dance -32another-'))
+        self.assertEqual((row['song'], row['diff']), ('Track -vocal ver-', '32another'))
+
     def test_title_label_has_priority(self):
         row = parse(chart('Track [Stage-2]', 'Dance -Mix-'))
         self.assertEqual((row['song'], row['diff'], row['genre']), ('Track', 'Stage-2', 'Dance -Mix-'))

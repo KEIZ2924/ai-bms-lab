@@ -51,6 +51,9 @@ def parse(raw):
     assert all(count[k] for k in LANES)
     title = ' '.join(part.strip() for part in (fields['TITLE'],fields.get('SUBTITLE','')) if part.strip())
     title_suffix = re.fullmatch(r'(.+) \[([^\]]+)\]', title)
+    if not title_suffix:
+        # Keep ordinary dashed song subtitles intact. Only split numbered series.
+        title_suffix = re.fullmatch(r'(.+) -((?:24|32)[A-Za-z0-9][A-Za-z0-9_ -]*)-', title)
     genre = fields['GENRE']
     if title_suffix:
         song, subtitle = title_suffix.groups()
@@ -146,7 +149,8 @@ def generate():
                 metadata['download'] = path.name
             level = item['level']
             assert re.fullmatch(r'0|[1-9]\d*', level)
-            marker = ('-{}-' if fields['title'] == fields['song'] else '[{}]').format(fields['diff'])
+            marker = (fields['title'][len(fields['song']) + 1:] if fields['title'] != fields['song']
+                      else f"-{fields['diff']}-")
             entry = dict(level=level, title=fields['title'], artist=fields['artist'],
                          subartist=fields['subartist'], genre=fields['genre'],
                          md5=item['md5'], sha256=hashlib.sha256(raw).hexdigest(),

@@ -18,7 +18,7 @@ const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" st
 
 function makeRow(c) {
   const inGenre = c.title === c.song;
-  const marker = inGenre ? "-" + c.diff + "-" : "[" + c.diff + "]";
+  const marker = inGenre ? "-" + c.diff + "-" : c.title.slice(c.song.length + 1);
   const label = esc(table.symbol + c.level + " " + c.title + (inGenre ? " " + marker : ""));
   const download = esc(c.download || c.file);
   const action = c.download ? "Download chart and extra audio" : "Download chart";
